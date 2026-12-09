@@ -2,8 +2,28 @@ const {
   generateChatResponse,
   generateCustomQuestions,
 } = require("../utils/aiService");
+const { aiQueue, getQueueStats } = require("../utils/queue");
 const InterviewResult = require("../models/InterviewResult");
 const AssessmentResult = require("../models/AssessmentResult");
+
+// 🔥 HELPER: Add job to AI queue with timeout
+const queueAICall = async (type, params, priority = 'normal') => {
+  const queue = priority === 'high' ? aiQueue.aiHighPriorityQueue : aiQueue.aiQueue;
+  
+  const job = await queue.add(
+    'ai-request',
+    { type, params, userId: req.user.id, requestId: Date.now().toString() },
+    {
+      priority: priority === 'high' ? 1 : 5, // Lower number = higher priority
+      removeOnComplete: 100,
+      removeOnFail: 20,
+      timeout: 60000,
+    }
+  );
+  
+  // Wait for job completion with timeout
+  return await job.finished();
+};
 
 // @desc      AI Chat (fully dynamic via DeepSeek)
 // @route     POST /api/v1/ai/chat
@@ -18,12 +38,11 @@ exports.chat = async (req, res, next) => {
         .json({ success: false, error: "Please provide a message" });
     }
 
-    const interviews = await InterviewResult.find({ user: req.user.id })
-      .sort({ completedAt: -1 })
-      .limit(5);
-    const assessments = await AssessmentResult.find({ user: req.user.id })
-      .sort({ completedAt: -1 })
-      .limit(5);
+    // Fetch user context in parallel
+    const [interviews, assessments] = await Promise.all([
+      InterviewResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
+      AssessmentResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
+    ]);
 
     const totalSessions = interviews.length + assessments.length;
     const allScores = [
@@ -45,11 +64,16 @@ exports.chat = async (req, res, next) => {
       ", Recent scores: " +
       (allScores.slice(0, 5).join(", ") || "None");
 
-    const response = await generateChatResponse(
-      message,
-      req.user.name,
-      userContext
-    );
+    // 🔥 OPTION 1: Direct AI call (currently used)
+    const response = await generateChatResponse(message, req.user.name, userContext);
+
+    // 🔥 OPTION 2: Queue-based (for future scaling)
+    // const { result } = await queueAICall('chat', {
+    //   message,
+    //   userName: req.user.name,
+    //   userContext,
+    // });
+    // const response = result;
 
     if (!response) {
       return res.status(500).json({
@@ -118,7 +142,12 @@ exports.generateQuestions = async (req, res, next) => {
       return res.status(400).json({ success: false, error: "Please provide a topic" });
     }
 
+    // 🔥 OPTION 1: Direct call (with caching in aiService)
     const questions = await generateCustomQuestions(topic, difficulty, count, type);
+
+    // 🔥 OPTION 2: Queue-based (future)
+    // const { result } = await queueAICall('custom', { topic, difficulty, count, format: type });
+    // const questions = result;
 
     if (!questions) {
       return res.status(500).json({
@@ -128,6 +157,19 @@ exports.generateQuestions = async (req, res, next) => {
     }
 
     res.status(200).json({ success: true, count: questions.length, data: questions });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+};
+
+// 🔥 NEW: Get queue statistics (for monitoring)
+// @desc      Get AI queue stats
+// @route     GET /api/v1/ai/queue-stats
+// @access    Private (Admin only in production)
+exports.getQueueStats = async (req, res, next) => {
+  try {
+    const stats = await getQueueStats();
+    res.status(200).json({ success: true, data: stats });
   } catch (err) {
     res.status(400).json({ success: false, error: err.message });
   }

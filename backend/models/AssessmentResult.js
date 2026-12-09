@@ -38,6 +38,18 @@ const AssessmentResultSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
+}, {
+  timestamps: true
 });
+
+// 🔥 INDEXES FOR PERFORMANCE
+// Most common query pattern
+AssessmentResultSchema.index({ user: 1, completedAt: -1 });
+
+// For role-based analytics
+AssessmentResultSchema.index({ user: 1, role: 1, completedAt: -1 });
+
+// For difficulty tracking
+AssessmentResultSchema.index({ user: 1, difficulty: 1 });
 
 module.exports = mongoose.model('AssessmentResult', AssessmentResultSchema);

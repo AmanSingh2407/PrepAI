@@ -70,7 +70,7 @@ const CodingRound = () => {
     try {
       const res = await authFetch("/api/v1/coding/submit", {
         method: "POST",
-        body: JSON.stringify({ code, language, role: config?.role, difficulty: config?.difficulty }),
+        body: JSON.stringify({ code, language, role: config?.role, difficulty: config?.difficulty, problemTitle: problem.title, description: problem.description, input: problem.input, output: problem.output }),
       });
       const data = await res.json();
       if (data.success) {

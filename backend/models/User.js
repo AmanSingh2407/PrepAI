@@ -94,7 +94,14 @@ const UserSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
+}, {
+  timestamps: true
 });
+
+// 🔥 INDEXES FOR PERFORMANCE
+// Email index is automatically created via unique: true
+UserSchema.index({ role: 1 });
+UserSchema.index({ createdAt: -1 });
 
 // Encrypt password using bcrypt
 UserSchema.pre('save', async function (next) {

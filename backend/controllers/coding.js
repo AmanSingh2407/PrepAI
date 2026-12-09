@@ -69,7 +69,7 @@ exports.runCode = async (req, res, next) => {
 // @access    Private
 exports.submitCode = async (req, res, next) => {
   try {
-    const { code, language, role, difficulty } = req.body;
+    const { code, language, role, difficulty, problemTitle, description, input, output } = req.body;
 
     if (!code || !language) {
       return res
@@ -77,16 +77,28 @@ exports.submitCode = async (req, res, next) => {
         .json({ success: false, error: "Please provide code and language" });
     }
 
-    const score = 100;
     const timestamp = new Date().toISOString();
+
+    const evaluation = await evaluateCode(
+      problemTitle || "Coding Problem",
+      description || "",
+      input || "",
+      output || "",
+      language,
+      code
+    );
+
+    const score = evaluation ? evaluation.score : 0;
+    const aiFeedback = evaluation ? evaluation.feedback : "Evaluation failed.";
+    const status = score >= 70 ? "accepted" : "rejected";
 
     const result = await CodingResult.create({
       user: req.user.id,
-      problemTitle: "Coding Problem",
+      problemTitle: problemTitle || "Coding Problem",
       language,
       code,
-      output: "All test cases passed.",
-      status: "accepted",
+      output: aiFeedback,
+      status,
       score,
       role: role || "",
       difficulty: difficulty || "",
@@ -95,8 +107,9 @@ exports.submitCode = async (req, res, next) => {
     res.status(200).json({
       success: true,
       data: {
-        message: "Code submitted successfully. Score: " + score + "/100",
+        message: status === "accepted" ? "Code submitted successfully." : "Code submission rejected.",
         score,
+        output: aiFeedback,
         resultId: result._id,
         timestamp,
       },

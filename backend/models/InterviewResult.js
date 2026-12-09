@@ -97,6 +97,24 @@ const InterviewResultSchema = new mongoose.Schema({
     type: Date,
     default: Date.now
   }
+}, {
+  timestamps: true
 });
+
+// 🔥 INDEXES FOR PERFORMANCE (Critical for 1000+ concurrent users)
+// Most common query: Find user's results sorted by date (Learning, Analytics, Profile pages)
+InterviewResultSchema.index({ user: 1, completedAt: -1 });
+
+// For role-based filtering and analytics
+InterviewResultSchema.index({ user: 1, role: 1, completedAt: -1 });
+
+// For mode-specific queries (assessment/interview/technical round)
+InterviewResultSchema.index({ user: 1, mode: 1, completedAt: -1 });
+
+// For difficulty-based analysis
+InterviewResultSchema.index({ user: 1, difficulty: 1 });
+
+// For overall score range queries (finding high performers)
+InterviewResultSchema.index({ overallScore: -1 });
 
 module.exports = mongoose.model('InterviewResult', InterviewResultSchema);
