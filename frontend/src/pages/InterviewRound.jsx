@@ -7,7 +7,7 @@ const InterviewRound = () => {
   const location = useLocation();
 
   if (!location.state) {
-    return <div className="text-white p-10">No Data Found</div>;
+    return <div className="text-slate-800 p-10">No Data Found</div>;
   }
 
   const { flow, step, config } = location.state;
@@ -359,32 +359,32 @@ const InterviewRound = () => {
 
   if (loading) {
     return (
-      <div className="w-full min-h-[calc(100vh-220px)] bg-[#1c1c1c] text-white p-4 flex items-center justify-center">
+      <div className="w-full min-h-[calc(100vh-220px)] bg-slate-50 text-slate-900 p-4 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <div className="animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p>Preparing AI Interview for {role}...</p>
-          <p className="text-gray-500 text-xs mt-1">Difficulty: {difficulty}</p>
+          <p className="text-slate-500 text-xs mt-1">Difficulty: {difficulty}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full min-h-[calc(100vh-220px)] bg-[#1c1c1c] text-white p-4">
-      <div className="flex justify-between items-center bg-[#2a2a2a] p-3 rounded-lg mb-3">
+    <div className="w-full min-h-[calc(100vh-220px)] bg-slate-50 text-slate-900 p-4">
+      <div className="flex justify-between items-center bg-white border border-slate-200 shadow-sm p-3 rounded-lg mb-3">
         <div>
-          <h2 className="text-lg font-semibold">Interview Round</h2>
-          <span className="text-xs text-gray-400">{role} - {difficulty}</span>
+          <h2 className="text-lg font-semibold text-slate-900">Interview Round</h2>
+          <span className="text-xs text-slate-500">{role} - {difficulty}</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="bg-black px-3 py-1 rounded text-sm">{formatTime()}</span>
-          <span className="bg-black px-3 py-1 rounded text-sm">Q {currentQ}/15</span>
+          <span className="bg-slate-100 border border-slate-200 text-slate-800 px-3 py-1 rounded text-sm font-medium">{formatTime()}</span>
+          <span className="bg-slate-100 border border-slate-200 text-slate-800 px-3 py-1 rounded text-sm font-medium">Q {currentQ}/15</span>
           {evaluations.length > 0 && (
-            <span className="bg-green-600/30 text-green-400 px-3 py-1 rounded text-sm">
+            <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded text-sm font-medium">
               Avg: {avgScore}%
             </span>
           )}
-          <button onClick={handleNext} className="bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-sm">
+          <button onClick={handleNext} className="bg-red-500 hover:bg-red-600 text-white px-4 py-1 rounded text-sm font-medium">
             End Interview
           </button>
         </div>
@@ -392,30 +392,30 @@ const InterviewRound = () => {
 
       <div className="flex gap-4" style={{ height: "calc(100vh - 280px)" }}>
         {/* LEFT - QUESTION */}
-        <div className="w-[40%] bg-[#2a2a2a] p-6 rounded-lg flex flex-col justify-between">
+        <div className="w-[40%] bg-white border border-slate-200 shadow-sm p-6 rounded-lg flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg">Question {currentQ}</h3>
+              <h3 className="text-lg font-semibold text-slate-900">Question {currentQ}</h3>
               {aiLoading && (
-                <span className="text-blue-400 text-xs animate-pulse">AI is thinking...</span>
+                <span className="text-blue-600 text-xs animate-pulse">AI is thinking...</span>
               )}
             </div>
 
-            <div className="bg-[#1a1a2e] border border-white/10 rounded-lg p-4 mb-4 max-h-48 overflow-y-auto">
-              <p className="text-gray-200 text-base leading-relaxed">
+            <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 mb-4 max-h-48 overflow-y-auto">
+              <p className="text-slate-800 text-base leading-relaxed">
                 {aiLoading ? "Generating next question..." : currentQuestion}
               </p>
             </div>
 
             {/* EVALUATION FEEDBACK */}
             {evaluations.length > 0 && !submitted && (
-              <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-3 mb-4 max-h-24 overflow-y-auto">
-                <p className="text-gray-400 text-xs mb-1">Previous evaluation:</p>
+              <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 max-h-24 overflow-y-auto">
+                <p className="text-slate-500 text-xs mb-1">Previous evaluation:</p>
                 <div className="flex items-start gap-2">
-                  <span className={"text-sm font-bold mt-0.5 " + (evaluations[evaluations.length - 1].score >= 60 ? "text-green-400" : "text-yellow-400")}>
+                  <span className={"text-sm font-bold mt-0.5 " + (evaluations[evaluations.length - 1].score >= 60 ? "text-emerald-600" : "text-amber-600")}>
                     {evaluations[evaluations.length - 1].score}%
                   </span>
-                  <span className="text-gray-400 text-xs leading-relaxed">
+                  <span className="text-slate-600 text-xs leading-relaxed">
                     {evaluations[evaluations.length - 1].feedback}
                   </span>
                 </div>
@@ -425,12 +425,12 @@ const InterviewRound = () => {
             {/* ANSWER INPUT */}
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="text-gray-400 text-sm block">Your Answer:</label>
+                <label className="text-slate-600 text-sm block font-medium">Your Answer:</label>
                 <button
                   onClick={toggleDictation}
                   disabled={submitted || aiLoading}
                   className={"text-xs px-3 py-1 rounded flex items-center gap-1 transition-colors " +
-                    (isDictating ? "bg-red-500/20 text-red-500 hover:bg-red-500/30" : "bg-blue-500/20 text-blue-400 hover:bg-blue-500/30")
+                    (isDictating ? "bg-red-100 text-red-600 hover:bg-red-200" : "bg-blue-100 text-blue-600 hover:bg-blue-200")
                   }
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -448,7 +448,7 @@ const InterviewRound = () => {
                 onChange={(e) => setCandidateAnswer(e.target.value)}
                 placeholder="Type your answer here..."
                 disabled={submitted || aiLoading}
-                className="w-full h-32 bg-[#111] border border-white/10 rounded-lg p-3 text-white text-sm resize-none focus:outline-none focus:border-blue-500"
+                className="w-full h-32 bg-slate-50 border border-slate-300 rounded-lg p-3 text-slate-900 placeholder-slate-400 text-sm resize-none focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
@@ -458,7 +458,7 @@ const InterviewRound = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setMicOn((prev) => !prev)}
-                className={"p-3 rounded-full transition " + (micOn ? "bg-green-500" : "bg-red-500")}
+                className={"p-3 rounded-full transition " + (micOn ? "bg-emerald-500" : "bg-red-500")}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                   {micOn ? (
@@ -470,7 +470,7 @@ const InterviewRound = () => {
               </button>
               <button
                 onClick={() => setCamOn((prev) => !prev)}
-                className={"p-3 rounded-full transition " + (camOn ? "bg-green-500" : "bg-red-500")}
+                className={"p-3 rounded-full transition " + (camOn ? "bg-emerald-500" : "bg-red-500")}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2">
                   {camOn ? (
@@ -486,8 +486,8 @@ const InterviewRound = () => {
               id="submit-answer-btn"
               onClick={handleNextQuestion}
               disabled={aiLoading || submitted}
-              className={"px-6 py-2 rounded-lg text-sm font-medium transition " +
-                (aiLoading ? "bg-gray-600 cursor-not-allowed" : "bg-blue-500 hover:bg-blue-600")
+              className={"px-6 py-2 rounded-lg text-sm font-medium text-white transition " +
+                (aiLoading ? "bg-slate-400 cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700")
               }
             >
               {aiLoading ? "Loading..." : currentQ >= 15 ? "Finish Interview" : "Next Question"}
@@ -496,9 +496,9 @@ const InterviewRound = () => {
         </div>
 
         {/* RIGHT - VIDEO AREA */}
-        <div className="flex-1 bg-[#2a2a2a] rounded-lg flex flex-col items-center justify-center gap-6 p-6">
+        <div className="flex-1 bg-white border border-slate-200 shadow-sm rounded-lg flex flex-col items-center justify-center gap-6 p-6">
           {/* AI INTERVIEWER */}
-          <div className="w-[320px] h-[220px] bg-[#1a1a2e] rounded-xl flex flex-col items-center justify-center border border-white/10 relative overflow-hidden">
+          <div className="w-[320px] h-[220px] bg-slate-50 rounded-xl flex flex-col items-center justify-center border border-slate-200 relative overflow-hidden">
             <style>{`
               @keyframes audio-wave {
                 0% { height: 6px; }
@@ -579,15 +579,15 @@ const InterviewRound = () => {
             </div>
             
             <div className="mt-8 flex flex-col items-center">
-              <p className="text-gray-200 text-sm font-medium">AI Interviewer</p>
-              <p className={"text-xs mt-1 " + (isSpeaking ? "text-purple-400 animate-pulse font-medium" : "text-gray-500")}>
+              <p className="text-slate-800 text-sm font-medium">AI Interviewer</p>
+              <p className={"text-xs mt-1 " + (isSpeaking ? "text-purple-600 animate-pulse font-medium" : "text-slate-500")}>
                 {aiLoading ? "Thinking..." : isSpeaking ? "Speaking..." : "Listening..."}
               </p>
             </div>
           </div>
 
           {/* YOUR CAMERA */}
-          <div className="w-[320px] h-[220px] bg-[#111] rounded-xl border border-white/10 relative overflow-hidden">
+          <div className="w-[320px] h-[220px] bg-slate-100 rounded-xl border border-slate-200 relative overflow-hidden">
             <video
               ref={videoRef}
               autoPlay
@@ -598,19 +598,19 @@ const InterviewRound = () => {
             />
             {(!cameraReady || !camOn) && (
               <div className="w-full h-full flex flex-col items-center justify-center">
-                <div className="w-20 h-20 rounded-full bg-gray-700 flex items-center justify-center mb-3">
-                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5">
+                <div className="w-20 h-20 rounded-full bg-slate-200 flex items-center justify-center mb-3">
+                  <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.5">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                     <circle cx="12" cy="7" r="4"/>
                   </svg>
                 </div>
-                <p className="text-gray-400 text-sm">No Camera Access</p>
+                <p className="text-slate-500 text-sm">No Camera Access</p>
               </div>
             )}
-            <div className={"absolute bottom-3 left-3 px-2 py-1 rounded-full text-xs font-medium " + (micOn ? "bg-green-500/80" : "bg-red-500/80")}>
+            <div className={"absolute bottom-3 left-3 px-2 py-1 rounded-full text-xs font-medium text-white " + (micOn ? "bg-emerald-500/90" : "bg-red-500/90")}>
               {micOn ? "Mic On" : "Mic Off"}
             </div>
-            <div className="absolute bottom-3 right-3 bg-black/60 px-2 py-1 rounded text-xs text-gray-300">You</div>
+            <div className="absolute bottom-3 right-3 bg-white/90 px-2 py-1 rounded text-xs text-slate-700 font-medium shadow-sm">You</div>
           </div>
         </div>
       </div>

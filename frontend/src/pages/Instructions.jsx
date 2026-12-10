@@ -33,7 +33,7 @@ const Instructions = () => {
 
   if (!config) {
     return (
-      <div className="w-full h-[82vh] flex items-center justify-center text-white">
+      <div className="w-full h-[82vh] flex items-center justify-center text-slate-800">
         No data found
       </div>
     );
@@ -114,40 +114,44 @@ const Instructions = () => {
   };
 
   return (
-    <div className="w-full h-screen overflow-y-auto bg-[#0b1220] text-white px-6 py-4 flex flex-col pb-24">
+    <div className="max-w-6xl mx-auto w-full text-slate-900 space-y-5 pb-12">
 
       {/* HEADER */}
-      <div className="flex items-center justify-center relative mb-3">
-        <button onClick={handleBack} className="absolute left-0 top-1 z-50 cursor-pointer bg-transparent border-none">
-          <ArrowLeft size={20} />
-        </button>
-        <h1 className="text-lg font-semibold">Instructions</h1>
-      </div>
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={handleBack}
+            className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+          >
+            <ArrowLeft size={18} />
+          </button>
+          <div>
+            <h1 className="font-display text-lg font-bold text-slate-900">Pre-Interview Check & Instructions</h1>
+            <p className="text-slate-500 text-xs mt-0.5">
+              Review rules and verify camera & microphone access before starting
+            </p>
+          </div>
+        </div>
 
-      <p className="text-center text-gray-400 text-sm mb-4">
-        Please review the instructions carefully before starting your Preparation
-      </p>
-
-      {/* TOP BAR */}
-      <div className="bg-[#1e293b] border border-white/10 rounded px-4 py-2 text-sm flex flex-wrap gap-6 mb-4">
-        {type === "role" && <span>Role: {role}</span>}
-        {type === "resume" && <span>Resume: {fileName}</span>}
-        {type === "report" && <span>Report: {fileName}</span>}
-        <span>Difficulty: {difficulty}</span>
-        <span>Duration: {duration} Minutes</span>
-        <span>Coding Time: {codingTime} Minutes</span>
-        <span>Mode: {mode}</span>
+        {/* CONFIG PILLS */}
+        <div className="flex flex-wrap gap-2 text-xs font-medium">
+          {type === "role" && <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">Role: {role}</span>}
+          {type === "resume" && <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">Resume: {fileName}</span>}
+          {type === "report" && <span className="px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-100">Report: {fileName}</span>}
+          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Difficulty: {difficulty}</span>
+          <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700">Mode: {mode}</span>
+        </div>
       </div>
 
       {/* MAIN GRID */}
-      <div className="grid grid-cols-4 gap-4 flex-1">
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
 
         {/* LEFT PANEL */}
-        <div className="bg-[#1e293b] border border-white/10 rounded p-4 flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/90 shadow-sm rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <h3 className="font-semibold text-base mb-3">Preparation Instructions</h3>
+            <h3 className="font-semibold text-base mb-3 text-slate-900">Preparation Instructions</h3>
 
-            <ul className="space-y-2 text-sm text-gray-300">
+            <ul className="space-y-2 text-sm text-slate-600">
               <li>• Ensure a stable internet connection</li>
               <li>• Sit in a quiet environment</li>
               <li>• Keep your camera at eye level</li>
@@ -157,13 +161,13 @@ const Instructions = () => {
             </ul>
 
             <div className="mt-5">
-              <h3 className="font-semibold mb-2 text-base">Camera & Microphone Access</h3>
-              <p className="text-sm text-gray-400">Camera: {cameraGranted ? "Granted" : "Not Granted"}</p>
-              <p className="text-sm text-gray-400">Microphone: {micGranted ? "Granted" : "Not Granted"}</p>
+              <h3 className="font-semibold mb-2 text-base text-slate-900">Camera & Microphone Access</h3>
+              <p className="text-sm text-slate-600">Camera: {cameraGranted ? "Granted" : "Not Granted"}</p>
+              <p className="text-sm text-slate-600">Microphone: {micGranted ? "Granted" : "Not Granted"}</p>
             </div>
 
             {/* CAMERA PREVIEW */}
-            <div className="mt-3 w-full h-[160px] bg-[#111] rounded-lg overflow-hidden relative border border-white/10">
+            <div className="mt-3 w-full h-[160px] bg-slate-100 rounded-lg overflow-hidden relative border border-slate-200">
               <video
                 ref={videoRef}
                 autoPlay
@@ -174,13 +178,13 @@ const Instructions = () => {
               />
               {!cameraGranted && (
                 <div className="w-full h-full flex flex-col items-center justify-center">
-                  <div className="w-16 h-16 rounded-full bg-gray-700 flex items-center justify-center mb-2">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.5">
+                  <div className="w-16 h-16 rounded-full bg-slate-200 flex items-center justify-center mb-2">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="1.5">
                       <path d="M23 7l-7 5 7 5V7z"/>
                       <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
                     </svg>
                   </div>
-                  <p className="text-gray-500 text-xs">Click Enable to start camera</p>
+                  <p className="text-slate-500 text-xs">Click Enable to start camera</p>
                 </div>
               )}
             </div>
@@ -189,9 +193,9 @@ const Instructions = () => {
           <button
             onClick={handlePermissions}
             disabled={cameraGranted}
-            className={"mt-4 px-4 py-2 rounded text-sm font-medium transition " + (
+            className={"mt-4 px-4 py-2 rounded text-sm font-medium text-white transition " + (
               cameraGranted
-                ? "bg-green-600 cursor-default"
+                ? "bg-emerald-600 cursor-default"
                 : "bg-blue-600 hover:bg-blue-700"
             )}
           >
@@ -201,11 +205,11 @@ const Instructions = () => {
 
         {/* ASSESSMENT */}
         {showAssessment && (
-          <div className="bg-[#1e293b] border border-white/10 rounded overflow-hidden">
-            <div className="bg-blue-500 text-center py-2 font-semibold text-sm">ASSESSMENT ROUND</div>
-            <div className="p-4 text-sm text-gray-300">
+          <div className="bg-white border border-slate-200 shadow-sm rounded overflow-hidden">
+            <div className="bg-blue-600 text-white text-center py-2 font-semibold text-sm">ASSESSMENT ROUND</div>
+            <div className="p-4 text-sm text-slate-600">
               <div className="flex justify-center mb-3">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" strokeWidth="1.5">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="1.5">
                   <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
                   <rect x="9" y="3" width="6" height="4" rx="1"/>
                   <path d="M9 14l2 2 4-4"/>
@@ -222,11 +226,11 @@ const Instructions = () => {
 
         {/* CODING */}
         {showCoding && (
-          <div className="bg-[#1e293b] border border-white/10 rounded overflow-hidden">
-            <div className="bg-orange-500 text-center py-2 font-semibold text-sm">TECHNICAL / CODING ROUND</div>
-            <div className="p-4 text-sm text-gray-300">
+          <div className="bg-white border border-slate-200 shadow-sm rounded overflow-hidden">
+            <div className="bg-orange-500 text-white text-center py-2 font-semibold text-sm">TECHNICAL / CODING ROUND</div>
+            <div className="p-4 text-sm text-slate-600">
               <div className="flex justify-center mb-3">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fb923c" strokeWidth="1.5">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="1.5">
                   <polyline points="16 18 22 12 16 6"/>
                   <polyline points="8 6 2 12 8 18"/>
                 </svg>
@@ -241,11 +245,11 @@ const Instructions = () => {
 
         {/* HR */}
         {showHR && (
-          <div className="bg-[#1e293b] border border-white/10 rounded overflow-hidden">
-            <div className="bg-green-500 text-center py-2 font-semibold text-sm">HR / INTERVIEW ROUND</div>
-            <div className="p-4 text-sm text-gray-300">
+          <div className="bg-white border border-slate-200 shadow-sm rounded overflow-hidden">
+            <div className="bg-emerald-600 text-white text-center py-2 font-semibold text-sm">HR / INTERVIEW ROUND</div>
+            <div className="p-4 text-sm text-slate-600">
               <div className="flex justify-center mb-3">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#4ade80" strokeWidth="1.5">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#059669" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
                   <circle cx="12" cy="7" r="4"/>
                 </svg>
@@ -261,7 +265,7 @@ const Instructions = () => {
 
       {/* BOTTOM */}
       <div className="flex items-center justify-between mt-6">
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2 text-sm text-slate-700">
           <input type="checkbox" checked={agreed} onChange={() => setAgreed(!agreed)} />
           <span>I agree to the Terms & Conditions and Privacy Policy</span>
         </div>
@@ -271,8 +275,8 @@ const Instructions = () => {
           disabled={!agreed || !cameraGranted}
           className={"px-6 py-2 rounded text-sm font-medium transition " + (
             agreed && cameraGranted
-              ? "bg-white text-black hover:bg-gray-200"
-              : "bg-gray-600 text-gray-400 cursor-not-allowed"
+              ? "bg-blue-600 text-white hover:bg-blue-700 shadow-sm"
+              : "bg-slate-200 text-slate-400 cursor-not-allowed"
           )}
         >
           Start Interview

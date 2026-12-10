@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const User = require('../models/User');
 const sendEmail = require('../utils/sendEmail');
+const devFallback = require('../utils/devFallback');
 
 // @desc      Register user
 // @route     POST /api/v1/auth/register
@@ -8,6 +9,11 @@ const sendEmail = require('../utils/sendEmail');
 exports.register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
+
+    if (devFallback.isDevFallbackActive()) {
+      const user = await devFallback.createUser({ name, email, password });
+      return sendTokenResponse(user, 200, res);
+    }
 
     const user = await User.create({
       name,
@@ -34,6 +40,17 @@ exports.login = async (req, res, next) => {
         success: false,
         error: 'Please provide an email and password'
       });
+    }
+
+    if (devFallback.isDevFallbackActive()) {
+      const user = devFallback.findUserByEmail(email);
+      if (!user || !(await devFallback.matchPassword(password, user))) {
+        return res.status(401).json({
+          success: false,
+          error: 'Invalid credentials'
+        });
+      }
+      return sendTokenResponse(user, 200, res);
     }
 
     // Check for user
@@ -163,6 +180,11 @@ exports.resetPassword = async (req, res, next) => {
 // @access    Private
 exports.getMe = async (req, res, next) => {
   try {
+    if (devFallback.isDevFallbackActive()) {
+      const user = devFallback.sanitizeUser(devFallback.findUserById(req.user.id));
+      return res.status(200).json({ success: true, data: user });
+    }
+
     const user = await User.findById(req.user.id);
 
     res.status(200).json({
@@ -179,6 +201,16 @@ exports.getMe = async (req, res, next) => {
 // @access    Private
 exports.updatePassword = async (req, res, next) => {
   try {
+    if (devFallback.isDevFallbackActive()) {
+      const user = devFallback.findUserById(req.user.id);
+      if (!user || !(await devFallback.matchPassword(req.body.currentPassword, user))) {
+        return res.status(401).json({ success: false, error: 'Invalid credentials' });
+      }
+      const bcrypt = require('bcryptjs');
+      user.passwordHash = await bcrypt.hash(req.body.newPassword, 10);
+      return sendTokenResponse(user, 200, res);
+    }
+
     const user = await User.findById(req.user.id).select('+password');
 
     if (!(await user.matchPassword(req.body.currentPassword))) {
@@ -216,6 +248,14 @@ exports.updateDetails = async (req, res, next) => {
       }
     });
 
+    if (devFallback.isDevFallbackActive()) {
+      const updated = devFallback.updateUser(req.user.id, fieldsToUpdate);
+      return res.status(200).json({
+        success: true,
+        data: devFallback.sanitizeUser(updated)
+      });
+    }
+
     const user = await User.findByIdAndUpdate(req.user.id, fieldsToUpdate, {
       new: true,
       runValidators: true
@@ -232,7 +272,9 @@ exports.updateDetails = async (req, res, next) => {
 
 // Get token from model, create cookie and send response
 const sendTokenResponse = (user, statusCode, res) => {
-  const token = user.getSignedJwtToken();
+  const token = typeof user.getSignedJwtToken === 'function'
+    ? user.getSignedJwtToken()
+    : devFallback.signToken(user);
 
   const options = {
     expires: new Date(

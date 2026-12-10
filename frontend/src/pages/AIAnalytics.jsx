@@ -29,15 +29,15 @@ const AIAnalytics = () => {
   return (
     <div className="p-6">
 
-      <h2 className="text-white text-lg mb-6">
+      <h2 className="text-slate-900 font-semibold text-lg mb-6">
         Performance Analytics
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {Object.entries(analytics).map(([key, value]) => (
           <div key={key} className="card-dark p-6 text-center">
-            <h3 className="text-gray-400 text-sm">{key.charAt(0).toUpperCase() + key.slice(1)}</h3>
-            <p className="text-white text-2xl font-bold mt-2">{value}%</p>
+            <h3 className="text-slate-500 text-sm">{key.charAt(0).toUpperCase() + key.slice(1)}</h3>
+            <p className="text-slate-900 text-2xl font-bold mt-2">{value}%</p>
           </div>
         ))}
       </div>

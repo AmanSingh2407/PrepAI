@@ -15,10 +15,11 @@ const LoginPage = () => {
   const [password, setPassword] = useState("");
 
   const handleClose = () => {
-    if (location.state?.background || window.history.length > 2) {
-      navigate(-1);
+    const bgPath = location.state?.background?.pathname;
+    if (bgPath && bgPath !== "/login" && bgPath !== "/signup") {
+      navigate(bgPath, { replace: true });
     } else {
-      navigate("/");
+      navigate("/", { replace: true });
     }
   };
 
@@ -28,7 +29,7 @@ const LoginPage = () => {
     };
     window.addEventListener("keydown", handleEsc);
     return () => window.removeEventListener("keydown", handleEsc);
-  }, [navigate]);
+  }, [location.state]);
 
   // Load Google SDK on mount
   useEffect(() => {
@@ -118,7 +119,7 @@ const LoginPage = () => {
       if (data.success) {
         setToken(data.token);
         alert("Login Successful");
-        navigate("/");
+        navigate(location.state?.from || "/", { replace: true });
       } else {
         alert(data.error || "Apple login failed");
       }
@@ -139,7 +140,7 @@ const LoginPage = () => {
       if (data.success) {
         setToken(data.token);
         alert("Login Successful");
-        navigate("/");
+        navigate(location.state?.from || "/", { replace: true });
       } else {
         alert(data.error || "Invalid credentials");
       }
@@ -152,62 +153,73 @@ const LoginPage = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-md"
+        onClick={handleClose}
+        className="absolute inset-0 bg-sky-900/20 backdrop-blur-md cursor-pointer"
       />
 
-      <div className="relative z-10 w-[380px] rounded-2xl bg-white/5 backdrop-blur-xl border border-white/10 p-6 shadow-2xl">
+      <div className="relative z-10 w-[400px] max-w-[92vw] rounded-2xl bg-white/85 backdrop-blur-2xl border border-white/95 p-8 shadow-[0_24px_60px_rgba(14,74,122,0.18)]">
         <button
           onClick={handleClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white"
+          aria-label="Close login modal"
+          className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100/80 transition"
         >
           <X size={18} />
         </button>
 
-        <h2 className="text-white text-xl font-semibold mb-1">Login Account</h2>
-        <p className="text-gray-400 text-sm mb-5">Login to continue your account</p>
+        <div className="text-center mb-6">
+          <img
+            src="/logo.png"
+            alt="PrepAI Logo"
+            className="w-12 h-12 mx-auto mb-3 rounded-2xl object-cover shadow-sm border border-white"
+          />
+          <h2 className="font-display text-slate-900 text-xl font-bold">You need to sign in</h2>
+          <p className="text-slate-500 text-xs mt-1">Sign in to continue to PrepAI</p>
+        </div>
 
-        <div className="flex items-center bg-white/10 px-3 py-2 rounded-lg mb-3 border border-white/10">
-          <Mail size={16} className="text-gray-400" />
+        <label className="text-xs font-medium text-slate-600 mb-1 block">Email</label>
+        <div className="flex items-center bg-white/85 px-3 py-2 rounded-lg mb-3 border border-slate-200 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/15">
+          <Mail size={15} className="text-slate-400" />
           <input
             type="email"
             placeholder="Email Address"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="bg-transparent ml-2 outline-none text-white w-full"
+            className="bg-transparent ml-2 outline-none text-sm text-slate-900 placeholder-slate-400 w-full"
           />
         </div>
 
-        <div className="flex items-center bg-white/10 px-3 py-2 rounded-lg mb-2 border border-white/10">
-          <Lock size={16} className="text-gray-400" />
+        <label className="text-xs font-medium text-slate-600 mb-1 block">Password *</label>
+        <div className="flex items-center bg-white/85 px-3 py-2 rounded-lg mb-2 border border-slate-200 focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-500/15">
+          <Lock size={15} className="text-slate-400" />
           <input
             type="password"
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="bg-transparent ml-2 outline-none text-white w-full"
+            className="bg-transparent ml-2 outline-none text-sm text-slate-900 placeholder-slate-400 w-full"
           />
         </div>
 
-        <div className="text-right text-xs text-gray-400 mb-4 hover:text-white cursor-pointer">
-          Forget Password?
+        <div className="text-left text-xs text-sky-700 mb-5 hover:underline cursor-pointer">
+          Forgot password?
         </div>
 
         <button
           onClick={handleLogin}
-          className="w-full py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-purple-400 text-white font-medium mb-4"
+          className="btn-primary w-full py-2.5 text-sm mb-4"
         >
-          Login Account
+          Continue
         </button>
 
-        <div className="flex items-center gap-2 text-gray-400 text-sm mb-4">
-          <div className="flex-1 h-[1px] bg-white/10"></div>
+        <div className="flex items-center gap-2 text-slate-400 text-sm mb-4">
+          <div className="flex-1 h-[1px] bg-slate-200"></div>
           OR
-          <div className="flex-1 h-[1px] bg-white/10"></div>
+          <div className="flex-1 h-[1px] bg-slate-200"></div>
         </div>
 
         <button
           onClick={handleGoogleLogin}
-          className="w-full py-2 rounded-lg bg-white/10 text-white mb-2 hover:bg-white/20 flex items-center justify-center gap-2"
+          className="w-full py-2 rounded-lg bg-white/75 border border-slate-200/80 text-slate-800 mb-2 hover:bg-white transition flex items-center justify-center gap-2 font-medium text-sm shadow-sm"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
@@ -220,19 +232,19 @@ const LoginPage = () => {
 
         <button
           onClick={handleAppleLogin}
-          className="w-full py-2 rounded-lg bg-white/10 text-white hover:bg-white/20 flex items-center justify-center gap-2"
+          className="w-full py-2 rounded-lg bg-white/75 border border-slate-200/80 text-slate-800 hover:bg-white transition flex items-center justify-center gap-2 font-medium text-sm shadow-sm"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0f172a">
             <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
           </svg>
           Continue with Apple
         </button>
 
-        <p className="text-gray-400 text-sm text-center mt-4">
+        <p className="text-slate-500 text-sm text-center mt-4">
           Don't have an account?{" "}
           <span
             onClick={() => navigate("/signup", { state: { background } })}
-            className="text-cyan-400 cursor-pointer"
+            className="text-sky-600 font-semibold cursor-pointer hover:underline"
           >
             SignUp
           </span>

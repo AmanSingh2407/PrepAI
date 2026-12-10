@@ -36,7 +36,7 @@ const Dashboard = () => {
 
   return (
     <div
-      className="h-screen flex bg-[#0b1220] overflow-hidden relative"
+      className="h-screen flex bg-slate-50 overflow-hidden relative"
       onMouseMove={handleMouseMove}
     >
       {/* 🌌 Background */}
@@ -79,7 +79,7 @@ const Dashboard = () => {
 
           {/* Overlay (FIXED) */}
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm"
             onClick={() => setAuthMode(null)} // ✅ WORKING NOW
           ></div>
 

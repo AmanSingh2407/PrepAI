@@ -5,6 +5,7 @@ const {
 const { aiQueue, getQueueStats } = require("../utils/queue");
 const InterviewResult = require("../models/InterviewResult");
 const AssessmentResult = require("../models/AssessmentResult");
+const devFallback = require("../utils/devFallback");
 
 // 🔥 HELPER: Add job to AI queue with timeout
 const queueAICall = async (type, params, priority = 'normal') => {
@@ -39,10 +40,15 @@ exports.chat = async (req, res, next) => {
     }
 
     // Fetch user context in parallel
-    const [interviews, assessments] = await Promise.all([
-      InterviewResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
-      AssessmentResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
-    ]);
+    const [interviews, assessments] = devFallback.isDevFallbackActive()
+      ? [
+          devFallback.getInterviews(req.user.id).slice(0, 5),
+          devFallback.getAssessments(req.user.id).slice(0, 5),
+        ]
+      : await Promise.all([
+          InterviewResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
+          AssessmentResult.find({ user: req.user.id }).sort({ completedAt: -1 }).limit(5),
+        ]);
 
     const totalSessions = interviews.length + assessments.length;
     const allScores = [
@@ -93,12 +99,15 @@ exports.chat = async (req, res, next) => {
 // @access    Private
 exports.getAIAnalytics = async (req, res, next) => {
   try {
-    const interviews = await InterviewResult.find({ user: req.user.id }).sort({
-      completedAt: -1,
-    });
-    const assessments = await AssessmentResult.find({ user: req.user.id }).sort(
-      { completedAt: -1 }
-    );
+    const [interviews, assessments] = devFallback.isDevFallbackActive()
+      ? [
+          devFallback.getInterviews(req.user.id),
+          devFallback.getAssessments(req.user.id),
+        ]
+      : await Promise.all([
+          InterviewResult.find({ user: req.user.id }).sort({ completedAt: -1 }),
+          AssessmentResult.find({ user: req.user.id }).sort({ completedAt: -1 }),
+        ]);
 
     const confScores = interviews
       .map((i) => i.confidenceScore)

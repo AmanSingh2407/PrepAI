@@ -46,7 +46,7 @@ const CodingRound = () => {
   }, [language, problem]);
 
   if (!location.state) {
-    return <div className="text-white p-10">No Data Found</div>;
+    return <div className="text-slate-800 p-10">No Data Found</div>;
   }
 
   const { flow, step, config } = location.state;
@@ -108,71 +108,71 @@ const CodingRound = () => {
 
   if (loading) {
     return (
-      <div className="w-full min-h-[calc(100vh-220px)] bg-[#1c1c1c] text-white p-4 flex items-center justify-center">
+      <div className="w-full min-h-[calc(100vh-220px)] bg-slate-50 text-slate-900 p-4 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <div className="animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p>Generating coding problem with AI...</p>
-          <p className="text-gray-500 text-xs mt-1">Role: {config?.role || "Software Developer"}</p>
+          <p className="text-slate-500 text-xs mt-1">Role: {config?.role || "Software Developer"}</p>
         </div>
       </div>
     );
   }
 
   if (!problem) {
-    return <div className="text-white p-10">Failed to load problem</div>;
+    return <div className="text-slate-800 p-10">Failed to load problem</div>;
   }
 
   return (
-    <div className="w-full min-h-[calc(100vh-220px)] bg-[#1c1c1c] text-white p-4">
-      <div className="flex justify-between items-center mb-3 bg-[#2a2a2a] p-3 rounded-lg">
-        <div className="flex gap-4 text-sm">
-          <span className="border-b-2 border-blue-500 pb-1 cursor-pointer">Problem</span>
-          <span className="opacity-60 cursor-pointer">Submissions</span>
+    <div className="w-full min-h-[calc(100vh-220px)] text-slate-900">
+      <div className="flex justify-between items-center mb-3 bg-white/75 backdrop-blur-xl border border-white/90 shadow-[0_8px_24px_rgba(14,74,122,0.06)] p-3.5 rounded-2xl">
+        <div className="flex items-center gap-4 text-sm font-medium">
+          <span className="font-mono text-xs px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-semibold border border-sky-200/70">02 // IDE</span>
+          <span className="border-b-2 border-sky-500 pb-0.5 font-display font-bold cursor-pointer text-slate-900">Problem</span>
         </div>
         <div className="flex items-center gap-3">
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="bg-[#1c1c1c] border border-gray-600 px-2 py-1 rounded"
+            className="bg-white/80 border border-white text-slate-800 font-mono px-3 py-1.5 rounded-xl text-xs font-semibold shadow-sm"
           >
             <option value="C">C</option>
             <option value="C++">C++</option>
             <option value="Java">Java</option>
             <option value="Python">Python</option>
           </select>
-          <button onClick={handleRun} className="bg-gray-600 px-4 py-1 rounded">Run Code</button>
-          <button onClick={handleSubmit} className="bg-blue-500 px-4 py-1 rounded">Submit Code</button>
+          <button onClick={handleRun} className="btn-secondary text-xs px-4 py-2">Run Code</button>
+          <button onClick={handleSubmit} className="btn-primary text-xs px-4 py-2">Submit Code</button>
         </div>
       </div>
 
       <div className="flex gap-4" style={{ height: "calc(100vh - 280px)" }}>
-        <div className="w-[35%] bg-[#2a2a2a] p-4 rounded-lg overflow-y-auto">
-          <h2 className="text-lg font-semibold mb-3">{problem.title}</h2>
-          <p className="text-sm mb-4 text-gray-300">{problem.description}</p>
+        <div className="w-[35%] bg-white/75 backdrop-blur-xl border border-white/90 p-5 rounded-2xl overflow-y-auto shadow-sm">
+          <h2 className="font-display text-lg font-bold mb-3 text-slate-900">{problem.title}</h2>
+          <p className="text-sm mb-4 text-slate-600 leading-relaxed">{problem.description}</p>
           <div className="mb-3">
-            <h4 className="font-semibold mb-1">Input</h4>
-            <div className="bg-[#1c1c1c] p-2 rounded text-sm">{problem.input}</div>
+            <h4 className="font-mono text-xs font-bold uppercase mb-1 text-slate-500">Input</h4>
+            <div className="bg-white/75 border border-white p-2.5 rounded-xl font-mono text-xs text-slate-900">{problem.input}</div>
           </div>
           <div className="mb-3">
-            <h4 className="font-semibold mb-1">Output</h4>
-            <div className="bg-[#1c1c1c] p-2 rounded text-sm">{problem.output}</div>
+            <h4 className="font-mono text-xs font-bold uppercase mb-1 text-slate-500">Output</h4>
+            <div className="bg-white/75 border border-white p-2.5 rounded-xl font-mono text-xs text-slate-900">{problem.output}</div>
           </div>
           <div>
-            <h4 className="font-semibold mb-1">Explanation</h4>
-            <div className="bg-[#1c1c1c] p-2 rounded text-sm whitespace-pre-line">{problem.explanation}</div>
+            <h4 className="font-mono text-xs font-bold uppercase mb-1 text-slate-500">Explanation</h4>
+            <div className="bg-white/75 border border-white p-2.5 rounded-xl text-xs text-slate-600 whitespace-pre-line">{problem.explanation}</div>
           </div>
         </div>
 
-        <div className="flex-1 bg-[#2a2a2a] rounded-lg flex flex-col">
+        <div className="flex-1 bg-white/80 backdrop-blur-xl border border-white/90 shadow-[0_10px_32px_rgba(14,74,122,0.07)] rounded-2xl flex flex-col overflow-hidden">
           <Editor
             height="70%"
             language={language.toLowerCase() === "c++" ? "cpp" : language.toLowerCase()}
-            theme="vs-dark"
+            theme="light"
             value={code}
             onChange={(value) => setCode(value)}
           />
-          <div className="h-[30%] bg-[#0d1117] p-4 text-white font-mono text-sm overflow-y-auto">
-            <h3 className="font-semibold mb-2">Output</h3>
+          <div className="h-[30%] bg-slate-50 border-t border-slate-200 p-4 text-slate-800 font-mono text-sm overflow-y-auto">
+            <h3 className="font-semibold mb-2 text-slate-900">Output</h3>
             <pre>{output}</pre>
           </div>
         </div>

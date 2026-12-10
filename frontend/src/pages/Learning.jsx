@@ -54,8 +54,8 @@ const Learning = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64 text-white">
-        <div className="animate-spin w-8 h-8 border-4 border-blue-500 border-t-transparent rounded-full"></div>
+      <div className="flex items-center justify-center h-64 text-slate-800">
+        <div className="animate-spin w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full"></div>
       </div>
     );
   }
@@ -76,47 +76,54 @@ const Learning = () => {
     <div className="space-y-6">
 
       {/* TOP CARD */}
-      <div className="card-dark px-6 py-6 min-h-[40vh] flex flex-col lg:flex-row justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-semibold text-white">
-            Welcome Back, {userName || "User"}!
+      <div className="bg-white/70 backdrop-blur-2xl border border-white/90 shadow-[0_12px_36px_rgba(14,74,122,0.08)] rounded-3xl px-7 py-7 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+        <div className="space-y-3">
+          <span className="inline-flex items-center px-3 py-1 rounded-full font-mono text-[11px] font-semibold bg-white/80 text-sky-700 border border-white shadow-sm">
+            LEARNING_WORKSPACE
+          </span>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            Welcome Back,{" "}
+            <span className="text-sky-600">
+              {userName || "User"}
+            </span>
+            !
           </h1>
-          <p className="text-gray-400 text-sm mt-1">
-            Let's conquer your interview today.
+          <p className="text-slate-600 text-sm">
+            Track your study momentum, review weak topics, and launch your next practice session.
           </p>
 
-          <div className="flex gap-3 mt-5">
-            <button
-              onClick={() => navigate("/community")}
-              className="btn-primary text-sm px-4 py-2"
-            >
-              Community Hub
-            </button>
+          <div className="flex flex-wrap gap-3 pt-1">
             <button
               onClick={() => handleNavigate("/mock/performance")}
-              className="btn-primary opacity-90 px-5 py-2"
+              className="btn-primary text-sm px-5 py-2.5"
             >
               Start a Mock Test
+            </button>
+            <button
+              onClick={() => navigate("/community")}
+              className="btn-secondary text-sm px-4 py-2.5"
+            >
+              Community Hub
             </button>
           </div>
         </div>
 
-        <div className="flex gap-10 text-sm text-gray-300 mt-6 lg:mt-0 text-center">
-          <div>
-            <p className="text-white font-semibold">{data.totalSessions}</p>
-            <p className="text-xs text-gray-400">Total Sessions</p>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto">
+          <div className="bg-white/75 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 text-center shadow-sm">
+            <p className="font-mono text-slate-900 text-xl font-bold">{data.totalSessions}</p>
+            <p className="text-[11px] font-medium text-slate-500 mt-0.5">Sessions</p>
           </div>
-          <div>
-            <p className="text-white font-semibold">{data.studyTimePercent}%</p>
-            <p className="text-xs text-gray-400">Study Progress</p>
+          <div className="bg-white/75 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 text-center shadow-sm">
+            <p className="font-mono text-sky-600 text-xl font-bold">{data.studyTimePercent}%</p>
+            <p className="text-[11px] font-medium text-slate-500 mt-0.5">Progress</p>
           </div>
-          <div>
-            <p className="text-white font-semibold">{data.totalHours}h</p>
-            <p className="text-xs text-gray-400">Total Study Time</p>
+          <div className="bg-white/75 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 text-center shadow-sm">
+            <p className="font-mono text-slate-900 text-xl font-bold">{data.totalHours}h</p>
+            <p className="text-[11px] font-medium text-slate-500 mt-0.5">Study Time</p>
           </div>
-          <div>
-            <p className="text-white font-semibold">{data.averageScore}/100</p>
-            <p className="text-xs text-gray-400">Avg Score</p>
+          <div className="bg-white/75 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 text-center shadow-sm">
+            <p className="font-mono text-emerald-600 text-xl font-bold">{data.averageScore}/100</p>
+            <p className="text-[11px] font-medium text-slate-500 mt-0.5">Avg Score</p>
           </div>
         </div>
       </div>
@@ -127,8 +134,8 @@ const Learning = () => {
         {/* LEFT - Learning Subjects */}
         <div className="lg:col-span-2 card-dark p-5">
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-white font-semibold">My Learning</h2>
-            <ChevronRight className="text-gray-400 cursor-pointer" />
+            <h2 className="text-slate-900 font-semibold">My Learning</h2>
+            <ChevronRight className="text-slate-400 cursor-pointer" />
           </div>
 
           <div className="h-[260px] overflow-y-auto pr-2">
@@ -136,24 +143,24 @@ const Learning = () => {
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {data.learningSubjects.map((item, index) => {
                   const colors = [
-                    { card: "bg-blue-500/10 border-blue-500/20", text: "text-blue-400", bar: "bg-blue-500" },
-                    { card: "bg-purple-500/10 border-purple-500/20", text: "text-purple-400", bar: "bg-purple-500" },
-                    { card: "bg-emerald-500/10 border-emerald-500/20", text: "text-emerald-400", bar: "bg-emerald-500" },
-                    { card: "bg-orange-500/10 border-orange-500/20", text: "text-orange-400", bar: "bg-orange-500" },
-                    { card: "bg-pink-500/10 border-pink-500/20", text: "text-pink-400", bar: "bg-pink-500" },
-                    { card: "bg-cyan-500/10 border-cyan-500/20", text: "text-cyan-400", bar: "bg-cyan-500" }
+                    { card: "bg-blue-50 border-blue-200", text: "text-blue-600", bar: "bg-blue-500" },
+                    { card: "bg-purple-50 border-purple-200", text: "text-purple-600", bar: "bg-purple-500" },
+                    { card: "bg-emerald-50 border-emerald-200", text: "text-emerald-600", bar: "bg-emerald-500" },
+                    { card: "bg-orange-50 border-orange-200", text: "text-orange-600", bar: "bg-orange-500" },
+                    { card: "bg-pink-50 border-pink-200", text: "text-pink-600", bar: "bg-pink-500" },
+                    { card: "bg-cyan-50 border-cyan-200", text: "text-cyan-600", bar: "bg-cyan-500" }
                   ];
                   const c = colors[index % colors.length];
 
                   return (
-                    <div key={index} className={`rounded-xl p-4 border ${c.card} hover:bg-white/5 transition-colors`}>
+                    <div key={index} className={`rounded-xl p-4 border ${c.card} hover:shadow-sm transition-all`}>
                       <p className={`font-bold text-lg ${c.text}`}>
                         {item.name}
                       </p>
-                      <p className="text-xs mt-2 text-gray-300">
+                      <p className="text-xs mt-2 text-slate-600">
                         {item.desc}
                       </p>
-                      <div className="mt-3 h-[4px] bg-[#1e293b] rounded-full overflow-hidden">
+                      <div className="mt-3 h-[4px] bg-slate-200 rounded-full overflow-hidden">
                         <div
                           className={`h-full ${c.bar} rounded-full`}
                           style={{ width: item.progress }}
@@ -164,7 +171,7 @@ const Learning = () => {
                 })}
               </div>
             ) : (
-              <div className="flex items-center justify-center h-full text-gray-500 text-sm">
+              <div className="flex items-center justify-center h-full text-slate-500 text-sm">
                 No learning data yet. Start a mock interview to track progress.
               </div>
             )}
@@ -173,7 +180,7 @@ const Learning = () => {
 
         {/* RIGHT CALENDAR */}
         <div className="card-dark p-4 min-h-[300px]">
-          <h3 className="text-white text-sm mb-4">
+          <h3 className="text-slate-900 font-semibold text-sm mb-4">
             {new Date().toLocaleDateString("en-IN", {
               day: "numeric",
               month: "long",
@@ -190,9 +197,9 @@ const Learning = () => {
               ["20:00", "Review Interview Notes"],
               ["22:00", "Revision Session"],
             ].map(([time, text], i) => (
-              <div key={i} className="flex gap-3">
-                <span className="text-gray-400 w-12">{time}</span>
-                <div className="bg-white/10 px-3 py-2 rounded-lg w-full">
+              <div key={i} className="flex gap-3 items-center">
+                <span className="text-slate-500 w-12">{time}</span>
+                <div className="bg-slate-100 border border-slate-200 text-slate-700 px-3 py-2 rounded-lg w-full">
                   {text}
                 </div>
               </div>
@@ -203,33 +210,33 @@ const Learning = () => {
       </div>
 
       {/* PERFORMANCE SECTION */}
-      <div className="bg-white/5 border border-white/10 rounded-2xl p-6 space-y-6">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-2xl p-6 space-y-6">
 
         {/* TOP - Last Test */}
         {data.lastTest ? (
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 flex justify-between items-center">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 flex justify-between items-center">
             <div>
-              <p className="text-green-400 font-medium">
+              <p className="text-emerald-600 font-medium">
                 You completed the test on {data.lastTest.subject}.
               </p>
-              <div className="flex gap-6 text-xs text-gray-400 mt-2">
+              <div className="flex gap-6 text-xs text-slate-500 mt-2">
                 <span>Attempt Date: {data.lastTest.date}</span>
                 <span>Questions: {data.lastTest.total}</span>
               </div>
-              <div className="flex gap-6 text-sm mt-3 text-gray-300">
+              <div className="flex gap-6 text-sm mt-3 text-slate-700">
                 <span>Score: {data.lastTest.score}</span>
                 <span>Correct: {data.lastTest.correct}/{data.lastTest.total}</span>
                 <span>Accuracy: {data.lastTest.accuracy}%</span>
               </div>
             </div>
 
-            <div className="w-20 h-20 rounded-full border-4 border-green-400 flex flex-col items-center justify-center text-white">
+            <div className="w-20 h-20 rounded-full border-4 border-emerald-500 flex flex-col items-center justify-center text-slate-900 bg-white">
               <span className="text-xl font-bold">{data.lastTest.score}</span>
-              <span className="text-xs text-gray-400">Score</span>
+              <span className="text-xs text-slate-500">Score</span>
             </div>
           </div>
         ) : (
-          <div className="bg-white/5 border border-white/10 rounded-xl p-5 text-center text-gray-500 text-sm">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 text-center text-slate-500 text-sm">
             No tests completed yet. Start a mock interview to see your results here.
           </div>
         )}
@@ -238,62 +245,62 @@ const Learning = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
 
           {/* Performance */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h3 className="text-white text-sm mb-3">Overall Performance</h3>
-            <div className="space-y-2 text-sm text-gray-300">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h3 className="text-slate-900 font-semibold text-sm mb-3">Overall Performance</h3>
+            <div className="space-y-2 text-sm text-slate-600">
               <p>Total Sessions: {data.totalSessions}</p>
               <p>Average Score: {data.averageScore}</p>
               <p>Study Hours: {data.totalHours}h</p>
             </div>
             <button
               onClick={() => handleNavigate("/mock/performance")}
-              className="mt-4 bg-blue-500 px-3 py-1 rounded text-white text-xs"
+              className="mt-4 bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded text-white text-xs"
             >
               Practice Again
             </button>
           </div>
 
           {/* Chart */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h3 className="text-white text-sm mb-3">Performance Overview</h3>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h3 className="text-slate-900 font-semibold text-sm mb-3">Performance Overview</h3>
             <ResponsiveContainer width="100%" height={120}>
               <LineChart data={data.performanceChart}>
-                <XAxis dataKey="day" stroke="#9ca3af" fontSize={10} />
-                <YAxis stroke="#9ca3af" fontSize={10} domain={[0, 100]} />
-                <Tooltip contentStyle={{ backgroundColor: "#1e293b", border: "none", borderRadius: "8px" }} />
-                <Line type="monotone" dataKey="score" stroke="#3b82f6" strokeWidth={2} dot={{ r: 3 }} />
+                <XAxis dataKey="day" stroke="#64748b" fontSize={10} />
+                <YAxis stroke="#64748b" fontSize={10} domain={[0, 100]} />
+                <Tooltip contentStyle={{ backgroundColor: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", color: "#0f172a" }} />
+                <Line type="monotone" dataKey="score" stroke="#2563eb" strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
 
           {/* AI Coach */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h3 className="text-white text-sm mb-3">AI Coach</h3>
-            <ul className="text-gray-300 text-xs space-y-2">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h3 className="text-slate-900 font-semibold text-sm mb-3">AI Coach</h3>
+            <ul className="text-slate-600 text-xs space-y-2">
               {data.aiSuggestions.map((suggestion, i) => (
                 <li key={i}>• {suggestion}</li>
               ))}
             </ul>
             <button
               onClick={() => handleNavigate("/aichat")}
-              className="mt-4 bg-blue-500 px-3 py-1 rounded text-white text-xs"
+              className="mt-4 bg-blue-600 hover:bg-blue-700 px-3 py-1.5 rounded text-white text-xs"
             >
               Ask AI
             </button>
           </div>
 
           {/* Weakest Topics */}
-          <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-            <h3 className="text-white text-sm mb-3">Weakest Topics</h3>
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h3 className="text-slate-900 font-semibold text-sm mb-3">Weakest Topics</h3>
             {data.weakTopics.map((item, i) => (
               <div key={i} className="mb-3">
-                <div className="flex justify-between text-gray-300 text-xs">
+                <div className="flex justify-between text-slate-700 text-xs">
                   <span>{item.name}</span>
                   <span>{item.score}%</span>
                 </div>
-                <div className="h-2 bg-gray-700 rounded mt-1">
+                <div className="h-2 bg-slate-200 rounded mt-1">
                   <div
-                    className={"h-2 rounded " + (item.score < 40 ? "bg-red-400" : item.score < 60 ? "bg-yellow-400" : "bg-green-400")}
+                    className={"h-2 rounded " + (item.score < 40 ? "bg-red-500" : item.score < 60 ? "bg-amber-500" : "bg-emerald-500")}
                     style={{ width: item.score + "%" }}
                   ></div>
                 </div>
@@ -304,9 +311,9 @@ const Learning = () => {
         </div>
 
         {/* BOTTOM */}
-        <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-          <h3 className="text-white text-sm mb-3">Key Improvement Suggestions</h3>
-          <ul className="text-gray-300 text-sm space-y-2">
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h3 className="text-slate-900 font-semibold text-sm mb-3">Key Improvement Suggestions</h3>
+          <ul className="text-slate-600 text-sm space-y-2">
             {data.weakTopics.length > 0 ? (
               data.weakTopics.filter((t) => t.score < 60).map((t, i) => (
                 <li key={i}>• Focus on improving {t.name.toLowerCase()} (currently {t.score}%)</li>

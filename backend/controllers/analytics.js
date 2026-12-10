@@ -1,6 +1,7 @@
 const InterviewResult = require('../models/InterviewResult');
 const AssessmentResult = require('../models/AssessmentResult');
 const CodingResult = require('../models/CodingResult');
+const devFallback = require('../utils/devFallback');
 
 // @desc      Get analytics data (OPTIMIZED with MongoDB aggregation)
 // @route     GET /api/v1/analytics
@@ -9,27 +10,34 @@ exports.getAnalytics = async (req, res, next) => {
   try {
     const userId = req.user.id;
 
-    // 🔥 Single query with projection to limit data transfer
-    const interviews = await InterviewResult.find({ user: userId })
-      .select('overallScore communicationScore confidenceScore problemSolvingScore technicalScore role difficulty level completedAt')
-      .sort({ completedAt: -1 })
-      .limit(100) // Limit to last 100 interviews
-      .lean()
-      .exec();
-      
-    const assessments = await AssessmentResult.find({ user: userId })
-      .select('score role difficulty completedAt')
-      .sort({ completedAt: -1 })
-      .limit(100)
-      .lean()
-      .exec();
-      
-    const codingResults = await CodingResult.find({ user: userId, status: 'accepted' })
-      .select('score role difficulty completedAt')
-      .sort({ completedAt: -1 })
-      .limit(100)
-      .lean()
-      .exec();
+    let interviews, assessments, codingResults;
+    if (devFallback.isDevFallbackActive()) {
+      interviews = devFallback.getInterviews(userId);
+      assessments = devFallback.getAssessments(userId);
+      codingResults = devFallback.getCodingResults(userId).filter(c => c.status === 'accepted');
+    } else {
+      // 🔥 Single query with projection to limit data transfer
+      interviews = await InterviewResult.find({ user: userId })
+        .select('overallScore communicationScore confidenceScore problemSolvingScore technicalScore role difficulty level completedAt')
+        .sort({ completedAt: -1 })
+        .limit(100) // Limit to last 100 interviews
+        .lean()
+        .exec();
+
+      assessments = await AssessmentResult.find({ user: userId })
+        .select('score role difficulty completedAt')
+        .sort({ completedAt: -1 })
+        .limit(100)
+        .lean()
+        .exec();
+
+      codingResults = await CodingResult.find({ user: userId, status: 'accepted' })
+        .select('score role difficulty completedAt')
+        .sort({ completedAt: -1 })
+        .limit(100)
+        .lean()
+        .exec();
+    }
 
     const totalInterviews = interviews.length;
 

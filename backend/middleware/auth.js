@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const devFallback = require('../utils/devFallback');
 
 // Protect routes
 exports.protect = async (req, res, next) => {
@@ -24,7 +25,11 @@ exports.protect = async (req, res, next) => {
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    req.user = await User.findById(decoded.id);
+    if (devFallback.isDevFallbackActive()) {
+      req.user = devFallback.sanitizeUser(devFallback.findUserById(decoded.id));
+    } else {
+      req.user = await User.findById(decoded.id);
+    }
 
     if (!req.user) {
       return res.status(401).json({

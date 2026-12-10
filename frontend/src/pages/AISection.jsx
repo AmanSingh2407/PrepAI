@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Mic } from "lucide-react";
+import { ArrowRight, Bot, Trophy, BarChart3, Sparkles, Search } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { isLoggedIn } from "../utils/api";
 
@@ -10,7 +10,7 @@ const AISection = () => {
 
   const handleNavigate = (path, state = {}) => {
     if (!isLoggedIn()) {
-      navigate("/login", { state: { background: location } });
+      navigate("/login", { state: { background: location, from: path } });
     } else {
       navigate(path, state);
     }
@@ -18,91 +18,125 @@ const AISection = () => {
 
   const features = [
     {
-      title: "Smart Interview Simulation",
-      desc: "Real-time AI interviewer with follow-up questions.",
-      img: "https://cdn-icons-png.flaticon.com/512/4712/4712109.png",
+      title: "AI Interview Coach",
+      desc: "Conversational mentor for technical Q&A, behavioral STAR framing, and live feedback.",
+      icon: Bot,
+      gradient: "from-sky-500 to-blue-600",
       route: "/aichat",
     },
     {
-      title: "Personalized AI Mock Test",
-      desc: "Based on your selected role.",
-      img: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      title: "Personalized Mock Suite",
+      desc: "Full 3-round simulation customized by role, company, or uploaded resume.",
+      icon: Trophy,
+      gradient: "from-blue-600 to-indigo-600",
       route: "/mock",
     },
     {
       title: "Performance Analytics",
-      desc: "Track confidence & improvement.",
-      img: "https://cdn-icons-png.flaticon.com/512/2920/2920244.png",
+      desc: "Track confidence trends, weak skill areas, and score improvements over time.",
+      icon: BarChart3,
+      gradient: "from-teal-500 to-emerald-600",
       route: "/analytics",
     },
   ];
 
-  // ✅ SEARCH → go to AIChat with message
-  const handleSearch = () => {
-    if (!input.trim()) return;
+  const starters = [
+    "Explain React reconciliation in 60 seconds",
+    "Give me 3 System Design interview questions",
+    "How to answer 'Tell me about yourself'?",
+  ];
 
+  const handleSearch = (msg = input) => {
+    const cleaned = msg.trim();
+    if (!cleaned) return;
     handleNavigate("/aichat", {
-      state: { message: input },
+      state: { message: cleaned },
     });
-
     setInput("");
   };
 
   return (
-    <div className="flex flex-col items-center justify-start mt-20 sm:mt-28 lg:mt-32 animate-fadeIn">
+    <div className="max-w-5xl mx-auto py-6 sm:py-10 space-y-8 animate-fadeIn">
+      {/* GLASS HERO PROMPT */}
+      <div className="bg-white/65 backdrop-blur-2xl border border-white/85 rounded-3xl p-7 sm:p-10 shadow-[0_14px_44px_rgba(14,74,122,0.09)] text-center space-y-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 border border-white text-sky-700 text-xs font-semibold shadow-sm">
+          <Sparkles size={13} className="text-sky-600" />
+          <span>PrepAI Studio</span>
+        </div>
 
-      {/* 🔍 SEARCH BAR */}
-      <div className="w-full max-w-5xl px-4 mb-12">
-        <div className="flex items-center bg-[#1e293b] px-5 py-3 rounded-full border border-white/10 shadow-md">
+        <div className="space-y-2">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-slate-900">
+            What would you like to <span className="text-sky-600">practice</span> today?
+          </h1>
+          <p className="text-slate-600 text-sm max-w-xl mx-auto">
+            Ask any engineering question, rehearse a behavioral story, or launch a full mock simulation.
+          </p>
+        </div>
 
-          <Search size={18} className="text-gray-400" />
-
+        <div className="max-w-2xl mx-auto flex items-center bg-white/85 focus-within:bg-white px-4 py-2.5 rounded-2xl border border-white focus-within:border-sky-400 shadow-sm transition">
+          <Search size={17} className="text-slate-400 shrink-0" />
           <input
             value={input}
-            placeholder="Ask Anything"
+            placeholder="Ask about DSA, system design, or behavioral rounds..."
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") handleSearch();
             }}
-            className="bg-transparent px-3 w-full text-white outline-none"
+            className="bg-transparent px-3 w-full text-sm text-slate-900 placeholder-slate-400 outline-none"
           />
+          <button
+            onClick={() => handleSearch()}
+            className="btn-primary px-4 py-2 rounded-xl text-xs shrink-0"
+          >
+            <span>Ask AI</span>
+            <ArrowRight size={14} />
+          </button>
+        </div>
 
-          <Mic
-            size={18}
-            className="text-gray-400 cursor-pointer"
-            onClick={handleSearch}
-          />
+        <div className="flex flex-wrap justify-center gap-2">
+          {starters.map((prompt) => (
+            <button
+              key={prompt}
+              onClick={() => handleSearch(prompt)}
+              className="px-3.5 py-1.5 rounded-full bg-white/75 hover:bg-white text-slate-600 hover:text-sky-700 text-xs font-medium transition border border-white shadow-sm"
+            >
+              {prompt}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* 📦 CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-5xl px-4">
+      {/* GLASS MODULES */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {features.map((item, i) => {
+          const Icon = item.icon;
+          return (
+            <div
+              key={i}
+              onClick={() => handleNavigate(item.route)}
+              className="group bg-white/65 hover:bg-white/95 backdrop-blur-xl border border-white/85 hover:border-sky-200 rounded-2xl p-6 cursor-pointer shadow-[0_8px_28px_rgba(14,74,122,0.07)] hover:shadow-[0_16px_36px_rgba(14,74,122,0.12)] hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between gap-5"
+            >
+              <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center shadow-md ring-4 ring-white/80`}>
+                <Icon size={21} />
+              </div>
 
-        {features.map((item, i) => (
-          <div
-            key={i}
-            onClick={() => handleNavigate(item.route)}
-            className="bg-[#111827] border border-white/10 rounded-xl p-4 cursor-pointer 
-                       hover:scale-105 hover:shadow-xl transition"
-          >
+              <div>
+                <h3 className="font-display text-slate-900 text-base font-bold mb-1.5 group-hover:text-sky-700 transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
 
-            <div className="h-32 flex items-center justify-center mb-4 bg-[#0b1220] rounded-lg">
-              <img src={item.img} className="h-24" alt={item.title} />
+              <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-semibold text-sky-600">
+                <span>Open Module</span>
+                <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
-
-            <h3 className="text-white text-sm font-semibold mb-2">
-              {item.title}
-            </h3>
-
-            <p className="text-gray-400 text-xs">
-              {item.desc}
-            </p>
-
-          </div>
-        ))}
-
+          );
+        })}
       </div>
-
     </div>
   );
 };

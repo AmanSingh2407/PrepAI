@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { getRoleMeta } from "../utils/roleMeta";
 
 const CardPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
   const role = location.state?.role || "Software Developer";
-  const img = location.state?.img;
+  const roleMeta = getRoleMeta(role);
+  const RoleIcon = roleMeta.icon;
 
   // ✅ STATE
   const [difficulty, setDifficulty] = useState("Intermediate");
@@ -22,18 +24,13 @@ const CardPage = () => {
   const BoxOption = ({ label, value, selected, onClick }) => (
     <div
       onClick={() => onClick(value)}
-      className={`flex items-center gap-2 px-4 py-2 rounded-md border text-sm cursor-pointer transition w-full justify-center
+      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm cursor-pointer transition w-full justify-center
       ${
         selected === value
-          ? "bg-blue-500/20 border-blue-500"
-          : "bg-[#1e293b] border-white/10 hover:bg-white/10"
+          ? "bg-gradient-to-r from-sky-600 to-blue-600 border-sky-500 text-white font-semibold shadow-sm"
+          : "bg-white/75 border-white text-slate-600 hover:bg-white hover:border-sky-200 hover:text-slate-900"
       }`}
     >
-      <div className="w-4 h-4 rounded-full border flex items-center justify-center">
-        {selected === value && (
-          <div className="w-2 h-2 bg-blue-500 rounded-full" />
-        )}
-      </div>
       {label}
     </div>
   );
@@ -65,42 +62,38 @@ const CardPage = () => {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#0f172a] text-white px-8 py-6">
+    <div className="max-w-4xl mx-auto w-full bg-white/70 backdrop-blur-2xl rounded-3xl border border-white/85 shadow-[0_12px_38px_rgba(14,74,122,0.08)] text-slate-900 px-8 py-6">
 
       {/* 🔙 BACK ARROW */}
-      <div className="relative mb-4">
+      <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/80">
         <button
           onClick={() => navigate("/")}
-          className="absolute -left-5 -top-3 cursor-pointer"
-          style={{ background: "transparent", border: "none", padding: 0 }}
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-white/70 transition cursor-pointer"
+          style={{ background: "transparent", border: "none" }}
         >
-          <ArrowLeft size={22} />
+          <ArrowLeft size={20} />
         </button>
+        <h1 className="font-display text-xl font-bold text-slate-900">{role}</h1>
       </div>
 
-      {/* TITLE */}
-      <h1 className="text-xl font-semibold mb-6">{role}</h1>
-
       {/* TOP */}
-      <div className="flex gap-6 mb-6">
+      <div className="flex flex-col sm:flex-row items-center gap-6 mb-7 bg-white/65 border border-white/90 rounded-2xl p-5 shadow-sm">
 
-        {/* LEFT CARD */}
-        <div className="w-48 bg-[#1e293b] rounded-xl p-4 border border-white/10 text-center">
-          <img
-            src={
-              img ||
-              "https://cdn-icons-png.flaticon.com/512/4712/4712109.png"
-            }
-            className="w-20 h-20 mx-auto mb-3"
-            alt="role"
-          />
-          <p className="text-sm text-pink-400 font-medium">{role}</p>
+        {/* LEFT ICON BADGE */}
+        <div className={`w-20 h-20 shrink-0 rounded-2xl bg-gradient-to-br ${roleMeta.gradient} text-white flex items-center justify-center shadow-sm ring-4 ring-white`}>
+          <RoleIcon size={34} strokeWidth={1.9} />
         </div>
 
         {/* DESCRIPTION */}
-        <div className="flex-1 text-sm text-gray-300">
-          <p className="mb-3">
-            You will be evaluated on DSA, OOP, APIs, debugging and clean coding.
+        <div className="flex-1 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-1">
+            <p className="font-display text-sm font-bold text-slate-900">{role} Track</p>
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-white/85 border border-slate-200 text-slate-600">
+              {roleMeta.skills}
+            </span>
+          </div>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            You will be evaluated on core algorithms, OOP principles, API design, debugging, and clean coding practices tailored to {role}.
           </p>
         </div>
 
@@ -161,7 +154,7 @@ const CardPage = () => {
                       placeholder="Enter minutes"
                       value={customCoding}
                       onChange={(e) => setCustomCoding(e.target.value)}
-                      className="mt-2 px-3 py-2 text-sm rounded bg-[#0f172a] border border-blue-500"
+                      className="mt-2 px-3 py-2 text-sm rounded bg-white text-slate-900 border border-blue-500"
                     />
                   )}
 
@@ -202,7 +195,7 @@ const CardPage = () => {
                       placeholder="Enter minutes"
                       value={customDuration}
                       onChange={(e) => setCustomDuration(e.target.value)}
-                      className="mt-2 px-3 py-2 text-sm rounded bg-[#0f172a] border border-blue-500"
+                      className="mt-2 px-3 py-2 text-sm rounded bg-white text-slate-900 border border-blue-500"
                     />
                   )}
 
@@ -218,7 +211,7 @@ const CardPage = () => {
       <div className="flex justify-end mt-8">
         <button
           onClick={handleNext}
-          className="bg-blue-500 hover:bg-blue-600 transition px-6 py-2 rounded text-sm"
+          className="bg-blue-600 hover:bg-blue-700 text-white transition px-6 py-2 rounded text-sm font-medium"
         >
           Next →
         </button>

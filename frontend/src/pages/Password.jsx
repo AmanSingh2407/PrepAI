@@ -68,11 +68,11 @@ const ChangePassword = () => {
         <div className="lg:col-span-3 flex justify-center items-start">
 
           {/* CARD */}
-          <div className="bg-[#111827] border border-gray-700 rounded-xl shadow-lg w-full max-w-md p-6 text-center">
+          <div className="bg-white border border-slate-200 rounded-xl shadow-sm w-full max-w-md p-6 text-center">
 
             {/* PROFILE ICON */}
             <div className="flex justify-center mb-4 relative">
-              <div className="w-20 h-20 bg-gray-600 rounded-full flex items-center justify-center overflow-hidden text-white text-xl font-semibold">
+              <div className="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center overflow-hidden text-white text-xl font-semibold">
                 {userImage ? (
                   <img src={userImage} alt="profile" className="w-full h-full object-cover" />
                 ) : (
@@ -82,14 +82,14 @@ const ChangePassword = () => {
             </div>
 
             {/* NAME */}
-            <h2 className="text-white font-semibold mb-3">
+            <h2 className="text-slate-900 font-semibold mb-3">
               {userName || 'User'}
             </h2>
 
             {/* TITLE */}
             <div className="flex justify-center items-center gap-2 mb-5">
-              <Lock size={18} className="text-gray-300" />
-              <h3 className="text-lg font-semibold text-white">
+              <Lock size={18} className="text-slate-600" />
+              <h3 className="text-lg font-semibold text-slate-900">
                 Change Password
               </h3>
             </div>
@@ -98,36 +98,36 @@ const ChangePassword = () => {
             <div className="space-y-4 text-left">
 
               <div>
-                <label className="text-sm text-gray-400">
+                <label className="text-sm text-slate-600">
                   Old Password
                 </label>
                 <input
                   type="password"
-                  className="w-full bg-[#0b1220] border border-gray-600 text-white rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-green-400"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="text-sm text-gray-400">
+                <label className="text-sm text-slate-600">
                   New Password
                 </label>
                 <input
                   type="password"
-                  className="w-full bg-[#0b1220] border border-gray-600 text-white rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-green-400"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                 />
               </div>
 
               <div>
-                <label className="text-sm text-gray-400">
+                <label className="text-sm text-slate-600">
                   Confirm Password
                 </label>
                 <input
                   type="password"
-                  className="w-full bg-[#0b1220] border border-gray-600 text-white rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-green-400"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded px-3 py-2 mt-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                 />

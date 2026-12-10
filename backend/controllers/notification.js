@@ -1,6 +1,7 @@
 const InterviewResult = require('../models/InterviewResult');
 const AssessmentResult = require('../models/AssessmentResult');
 const CodingResult = require('../models/CodingResult');
+const devFallback = require('../utils/devFallback');
 
 // @desc      Get notifications
 // @route     GET /api/v1/notifications
@@ -9,9 +10,17 @@ exports.getNotifications = async (req, res, next) => {
   try {
     const userId = req.user.id;
 
-    const interviews = await InterviewResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10);
-    const assessments = await AssessmentResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10);
-    const codingResults = await CodingResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10);
+    const [interviews, assessments, codingResults] = devFallback.isDevFallbackActive()
+      ? [
+          devFallback.getInterviews(userId).slice(0, 10),
+          devFallback.getAssessments(userId).slice(0, 10),
+          devFallback.getCodingResults(userId).slice(0, 10),
+        ]
+      : await Promise.all([
+          InterviewResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10),
+          AssessmentResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10),
+          CodingResult.find({ user: userId }).sort({ completedAt: -1 }).limit(10),
+        ]);
 
     const notifications = [];
 

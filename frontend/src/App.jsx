@@ -49,8 +49,8 @@ import NotificationPage from "./pages/Notification";
 
 // ❌ 404 PAGE
 const NotFound = () => (
-  <div className="flex items-center justify-center h-screen text-white bg-[#0f172a]">
-    <h1 className="text-xl">404 - Page Not Found</h1>
+  <div className="flex items-center justify-center h-screen text-slate-900 bg-slate-50">
+    <h1 className="text-xl font-semibold">404 - Page Not Found</h1>
   </div>
 );
 

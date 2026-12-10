@@ -5,6 +5,7 @@ const {
   generatePerformanceEvaluation,
 } = require("../utils/aiService");
 const InterviewResult = require("../models/InterviewResult");
+const devFallback = require("../utils/devFallback");
 
 // @desc      Get interview questions (AI-generated)
 // @route     GET /api/v1/interview/questions
@@ -150,7 +151,7 @@ exports.saveResult = async (req, res, next) => {
       interviewEvaluations || []
     );
 
-    const result = await InterviewResult.create({
+    const resultPayload = {
       user: req.user.id,
       role: role || "General",
       difficulty: difficulty || "Intermediate",
@@ -173,7 +174,11 @@ exports.saveResult = async (req, res, next) => {
       assessmentDetails: assessmentDetails || [],
       codingDetails: codingDetails || [],
       interviewDetails: interviewEvaluations || [],
-    });
+    };
+
+    const result = devFallback.isDevFallbackActive()
+      ? devFallback.addInterview(resultPayload)
+      : await InterviewResult.create(resultPayload);
 
     res.status(201).json({ success: true, data: result });
   } catch (err) {
@@ -186,9 +191,11 @@ exports.saveResult = async (req, res, next) => {
 // @access    Private
 exports.getResults = async (req, res, next) => {
   try {
-    const results = await InterviewResult.find({ user: req.user.id }).sort({
-      completedAt: -1,
-    });
+    const results = devFallback.isDevFallbackActive()
+      ? devFallback.getInterviews(req.user.id)
+      : await InterviewResult.find({ user: req.user.id }).sort({
+          completedAt: -1,
+        });
 
     res.status(200).json({ success: true, count: results.length, data: results });
   } catch (err) {
@@ -201,7 +208,9 @@ exports.getResults = async (req, res, next) => {
 // @access    Private
 exports.getResult = async (req, res, next) => {
   try {
-    const result = await InterviewResult.findById(req.params.id);
+    const result = devFallback.isDevFallbackActive()
+      ? devFallback.getInterviewById(req.params.id)
+      : await InterviewResult.findById(req.params.id);
 
     if (!result) {
       return res.status(404).json({ success: false, error: "Result not found" });

@@ -1,4 +1,4 @@
-import { Home, Book, Bot, Bell, User } from "lucide-react";
+import { Compass, BookOpen, Bot, Bell, User, Trophy } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { authFetch, isLoggedIn } from "../utils/api";
@@ -7,132 +7,129 @@ const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [userImage, setUserImage] = useState(null);
+  const [userInitial, setUserInitial] = useState("");
 
   useEffect(() => {
     const fetchUser = async () => {
       if (!isLoggedIn()) {
         setUserImage(null);
+        setUserInitial("");
         return;
       }
       try {
-        const res = await authFetch('/api/v1/auth/me');
+        const res = await authFetch("/api/v1/auth/me");
         const data = await res.json();
-        if (data.success && data.data.image) {
-          setUserImage(data.data.image);
+        if (data.success && data.data) {
+          setUserImage(data.data.image || null);
+          setUserInitial(data.data.name ? data.data.name.charAt(0).toUpperCase() : "U");
         } else {
           setUserImage(null);
         }
-      } catch (err) {
-        console.error("Failed to fetch user in sidebar", err);
+      } catch {
         setUserImage(null);
       }
     };
 
     fetchUser();
-
-    window.addEventListener('authChange', fetchUser);
-    window.addEventListener('storage', fetchUser);
-    
+    window.addEventListener("authChange", fetchUser);
+    window.addEventListener("storage", fetchUser);
     return () => {
-      window.removeEventListener('authChange', fetchUser);
-      window.removeEventListener('storage', fetchUser);
+      window.removeEventListener("authChange", fetchUser);
+      window.removeEventListener("storage", fetchUser);
     };
   }, [location.pathname]);
 
   const menu = [
-    { icon: Home, path: "/" },
-    { icon: Book, path: "/learning" },
-    { icon: Bot, path: "/ai" },
-    { icon: Bell, path: "/notifications" },
+    { icon: Compass, path: "/", label: "Explore" },
+    { icon: BookOpen, path: "/learning", label: "Learn" },
+    { icon: Bot, path: "/ai", label: "AI Lab" },
+    { icon: Trophy, path: "/mock", label: "Mock" },
+    { icon: Bell, path: "/notifications", label: "Alerts", protected: true },
   ];
 
-  // ✅ Active route check (handles nested routes properly)
   const isActive = (path) => {
     if (path === "/") return location.pathname === "/";
     return location.pathname.startsWith(path);
   };
 
-  // ✅ Optimized navigation (no reload if same route)
-  const handleNavigate = (path) => {
-    // If the path is protected (like notifications) and user is not logged in:
-    if (path === "/notifications" && !isLoggedIn()) {
-      navigate("/login", { state: { background: location } });
+  const handleNavigate = (item) => {
+    if (item.protected && !isLoggedIn()) {
+      navigate("/login", { state: { background: location, from: item.path } });
       return;
     }
-
-    if (!isActive(path)) {
-      navigate(path);
+    if (!isActive(item.path)) {
+      navigate(item.path);
     }
   };
 
-  // ✅ Profile toggle logic
   const handleProfileClick = () => {
     if (!isLoggedIn()) {
-      navigate("/login", { state: { background: location } });
+      navigate("/login", { state: { background: location, from: "/profile" } });
     } else {
       navigate("/profile");
     }
   };
 
   return (
-    <div className="w-16 h-screen bg-[#0f172a] border-r border-white/10 flex flex-col items-center py-6">
+    <aside className="w-[76px] shrink-0 h-screen bg-white/60 backdrop-blur-xl border-r border-white/80 shadow-[4px_0_24px_rgba(14,74,122,0.05)] flex flex-col items-center py-5 z-50">
+      {/* GLASS BRAND MARK */}
+      <button
+        onClick={() => navigate("/")}
+        title="PrepAI Home"
+        className="mb-8 w-11 h-11 rounded-2xl overflow-hidden bg-white/90 flex items-center justify-center shadow-md shadow-sky-500/20 border border-white hover:scale-105 transition"
+      >
+        <img
+          src="/logo.png"
+          alt="PrepAI Logo"
+          className="w-full h-full object-cover"
+        />
+      </button>
 
-      {/* LOGO */}
-      <div className="mb-10 w-full flex justify-center">
-        <img src="/logo.png" alt="PrepAI Sidebar Logo" className="w-10 h-10 object-contain drop-shadow-lg" />
-      </div>
-
-      {/* TOP MENU */}
-      <div className="flex flex-col items-center gap-10">
-
-        {menu.map((item, index) => {
+      {/* MENU */}
+      <nav className="flex flex-col items-center gap-2.5 w-full px-2.5">
+        {menu.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.path);
 
           return (
-            <div
-              key={index}
-              onClick={() => handleNavigate(item.path)}
-              className="relative cursor-pointer group"
+            <button
+              key={item.path}
+              onClick={() => handleNavigate(item)}
+              title={item.label}
+              className={`group w-full py-2.5 rounded-xl flex flex-col items-center justify-center gap-1 transition-all border ${
+                active
+                  ? "bg-white/95 text-sky-700 border-white shadow-sm shadow-sky-900/10"
+                  : "bg-transparent text-slate-600 border-transparent hover:bg-white/60 hover:text-slate-900"
+              }`}
             >
-              {/* Active Indicator */}
-              {active && (
-                <span className="absolute -left-2 top-1/2 -translate-y-1/2 w-1.5 h-6 bg-blue-500 rounded-full"></span>
-              )}
-
-              <Icon
-                size={20}
-                className={`transition ${
-                  active
-                    ? "text-white"
-                    : "text-gray-400 group-hover:text-white"
-                }`}
-              />
-            </div>
+              <Icon size={18} strokeWidth={active ? 2.2 : 1.8} />
+              <span className="text-[10px] font-semibold tracking-tight leading-none">{item.label}</span>
+            </button>
           );
         })}
+      </nav>
 
-      </div>
-
-      {/* 🔥 PROFILE ICON */}
-      <div className="mt-auto mb-4">
-        <div
+      {/* PROFILE */}
+      <div className="mt-auto pt-4 border-t border-white/70 w-full flex justify-center">
+        <button
           onClick={handleProfileClick}
-          className={`w-9 h-9 rounded-full flex items-center justify-center overflow-hidden cursor-pointer transition ${
+          title={isLoggedIn() ? "My Profile" : "Sign In"}
+          className={`w-10 h-10 rounded-full flex items-center justify-center overflow-hidden transition border ${
             location.pathname.startsWith("/profile")
-              ? "bg-blue-500 text-white"
-              : "bg-gray-600 text-white hover:bg-gray-500"
+              ? "bg-sky-600 text-white border-white shadow-md shadow-sky-600/25"
+              : "bg-white/80 text-slate-700 border-white hover:bg-white shadow-sm"
           }`}
         >
           {userImage ? (
             <img src={userImage} alt="Profile" className="w-full h-full object-cover" />
+          ) : userInitial ? (
+            <span className="font-display text-sm font-bold">{userInitial}</span>
           ) : (
             <User size={18} />
           )}
-        </div>
+        </button>
       </div>
-
-    </div>
+    </aside>
   );
 };
 

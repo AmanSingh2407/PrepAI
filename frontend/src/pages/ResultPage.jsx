@@ -12,7 +12,7 @@ const ResultPage = () => {
   const { id } = useParams();
 
   if (!location.state && !id) {
-    return <div className="text-white p-10">No Data Found</div>;
+    return <div className="text-slate-800 p-10">No Data Found</div>;
   }
 
   const { config, type } = location.state || {};
@@ -148,28 +148,28 @@ const ResultPage = () => {
   <title>PrepAI - Interview Result Report</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0f172a; color: #e2e8f0; padding: 40px; }
+    body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f8fafc; color: #0f172a; padding: 40px; }
     .container { max-width: 800px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #1e293b; }
-    .header h1 { font-size: 28px; color: #60a5fa; margin-bottom: 8px; }
-    .header p { color: #94a3b8; font-size: 14px; }
-    .score-circle { width: 160px; height: 160px; border-radius: 50%; margin: 30px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e293b, #0f172a); border: 4px solid ${scoreColor}; }
+    .header { text-align: center; margin-bottom: 40px; padding-bottom: 20px; border-bottom: 2px solid #e2e8f0; }
+    .header h1 { font-size: 28px; color: #2563eb; margin-bottom: 8px; }
+    .header p { color: #64748b; font-size: 14px; }
+    .score-circle { width: 160px; height: 160px; border-radius: 50%; margin: 30px auto; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #ffffff; border: 4px solid ${scoreColor}; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
     .score-num { font-size: 48px; font-weight: bold; color: ${scoreColor}; }
-    .score-label { font-size: 14px; color: #94a3b8; }
-    .section { background: #1e293b; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
-    .section h2 { font-size: 18px; color: #f1f5f9; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+    .score-label { font-size: 14px; color: #64748b; }
+    .section { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+    .section h2 { font-size: 18px; color: #0f172a; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
     .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .info-label { font-size: 12px; color: #64748b; text-transform: uppercase; }
-    .info-value { font-size: 16px; color: #f1f5f9; margin-top: 4px; }
+    .info-value { font-size: 16px; color: #0f172a; margin-top: 4px; font-weight: 500; }
     .skill-row { margin-bottom: 16px; }
     .skill-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
-    .skill-name { font-size: 14px; color: #cbd5e1; }
-    .skill-score { font-size: 14px; color: #60a5fa; font-weight: bold; }
-    .bar-bg { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; }
+    .skill-name { font-size: 14px; color: #334155; }
+    .skill-score { font-size: 14px; color: #2563eb; font-weight: bold; }
+    .bar-bg { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
     .bar-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, #3b82f6, #22c55e); }
-    .feedback-box { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
-    .feedback-box p { color: #cbd5e1; font-size: 14px; line-height: 1.6; }
-    .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #1e293b; }
+    .feedback-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+    .feedback-box p { color: #334155; font-size: 14px; line-height: 1.6; }
+    .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #e2e8f0; }
     .footer p { color: #64748b; font-size: 12px; }
   </style>
 </head>
@@ -229,12 +229,12 @@ const ResultPage = () => {
       <h2>Mode-Specific AI Recommendations</h2>
       ${Object.keys(result.recommendations).map(recMode => `
         <div style="margin-bottom: 16px;">
-          <h3 style="color: #60a5fa; margin-bottom: 8px; font-size: 16px;">${recMode} Round</h3>
+          <h3 style="color: #2563eb; margin-bottom: 8px; font-size: 16px;">${recMode} Round</h3>
           <ul style="list-style-type: none; padding: 0;">
             ${Array.isArray(result.recommendations[recMode]) ? result.recommendations[recMode].map(rec => `
-              <li style="background: #0f172a; padding: 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 8px;">
-                <span style="font-weight: bold; display: block; margin-bottom: 4px;">Q: ${rec.question}</span>
-                <span style="color: #94a3b8;">Hint: ${rec.advice}</span>
+              <li style="background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px;">
+                <span style="font-weight: bold; display: block; margin-bottom: 4px; color: #0f172a;">Q: ${rec.question}</span>
+                <span style="color: #475569;">Hint: ${rec.advice}</span>
               </li>
             `).join('') : ''}
           </ul>
@@ -249,16 +249,16 @@ const ResultPage = () => {
       <div class="info-grid">
         ${result.strongTopics && result.strongTopics.length > 0 ? `
         <div>
-          <h3 style="color: #22c55e; font-size: 16px; margin-bottom: 8px;">Strong Topics</h3>
-          <ul style="color: #cbd5e1; font-size: 14px; padding-left: 20px;">
+          <h3 style="color: #059669; font-size: 16px; margin-bottom: 8px;">Strong Topics</h3>
+          <ul style="color: #334155; font-size: 14px; padding-left: 20px;">
             ${result.strongTopics.map(t => `<li style="margin-bottom: 4px;">${t}</li>`).join('')}
           </ul>
         </div>
         ` : '<div></div>'}
         ${result.weakTopics && result.weakTopics.length > 0 ? `
         <div>
-          <h3 style="color: #ef4444; font-size: 16px; margin-bottom: 8px;">Topics to Improve</h3>
-          <ul style="color: #cbd5e1; font-size: 14px; padding-left: 20px;">
+          <h3 style="color: #dc2626; font-size: 16px; margin-bottom: 8px;">Topics to Improve</h3>
+          <ul style="color: #334155; font-size: 14px; padding-left: 20px;">
             ${result.weakTopics.map(t => `<li style="margin-bottom: 4px;">${t}</li>`).join('')}
           </ul>
         </div>
@@ -271,10 +271,10 @@ const ResultPage = () => {
     <div class="section">
       <h2>Assessment Round Logs</h2>
       ${result.assessmentDetails.map((a, i) => `
-        <div style="background: #0f172a; padding: 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 8px;">
-          <p style="font-weight: bold; margin-bottom: 4px;">Q${i+1}: ${a.question}</p>
-          <p style="color: #94a3b8;">Your Answer: <span style="color: ${a.isCorrect ? '#22c55e' : '#ef4444'}">${a.userAnswer || "Not Attempted"}</span></p>
-          ${!a.isCorrect ? `<p style="color: #22c55e; margin-top: 4px;">Correct Answer: ${a.expectedAnswer}</p>` : ''}
+        <div style="background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px;">
+          <p style="font-weight: bold; margin-bottom: 4px; color: #0f172a;">Q${i+1}: ${a.question}</p>
+          <p style="color: #475569;">Your Answer: <span style="color: ${a.isCorrect ? '#059669' : '#dc2626'}">${a.userAnswer || "Not Attempted"}</span></p>
+          ${!a.isCorrect ? `<p style="color: #059669; margin-top: 4px;">Correct Answer: ${a.expectedAnswer}</p>` : ''}
         </div>
       `).join('')}
     </div>
@@ -284,11 +284,11 @@ const ResultPage = () => {
     <div class="section">
       <h2>Coding Round Logs</h2>
       ${result.codingDetails.map((c, i) => `
-        <div style="background: #0f172a; padding: 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 8px;">
-          <p style="font-weight: bold; margin-bottom: 4px;">Problem: ${c.problemTitle}</p>
-          <p style="color: #60a5fa; margin-bottom: 8px;">Language: ${c.language}</p>
-          <pre style="background: #000; padding: 12px; border-radius: 4px; overflow-x: auto; color: #cbd5e1; font-size: 12px; margin-bottom: 8px; white-space: pre-wrap;">${c.codeSubmitted}</pre>
-          <p style="color: #94a3b8;">Execution Output: <span style="color: #f1f5f9;">${c.feedback}</span></p>
+        <div style="background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px;">
+          <p style="font-weight: bold; margin-bottom: 4px; color: #0f172a;">Problem: ${c.problemTitle}</p>
+          <p style="color: #2563eb; margin-bottom: 8px;">Language: ${c.language}</p>
+          <pre style="background: #ffffff; border: 1px solid #e2e8f0; padding: 12px; border-radius: 4px; overflow-x: auto; color: #0f172a; font-size: 12px; margin-bottom: 8px; white-space: pre-wrap;">${c.codeSubmitted}</pre>
+          <p style="color: #475569;">Execution Output: <span style="color: #0f172a;">${c.feedback}</span></p>
         </div>
       `).join('')}
     </div>
@@ -298,11 +298,11 @@ const ResultPage = () => {
     <div class="section">
       <h2>Interview Round Logs</h2>
       ${result.interviewDetails.map((v, i) => `
-        <div style="background: #0f172a; padding: 12px; border: 1px solid #334155; border-radius: 6px; margin-bottom: 8px;">
-          <p style="font-weight: bold; color: #60a5fa; margin-bottom: 4px;">Q${i+1}: ${v.question}</p>
-          <p style="font-style: italic; margin-bottom: 8px;">"${v.answer}"</p>
-          <p style="font-weight: bold; color: ${v.score >= 80 ? '#22c55e' : v.score >= 50 ? '#eab308' : '#ef4444'}; border-top: 1px solid #334155; padding-top: 8px; margin-top: 8px;">AI Score: ${v.score}/100</p>
-          <p style="color: #94a3b8; margin-top: 4px;">Feedback: ${v.feedback}</p>
+        <div style="background: #f8fafc; padding: 12px; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px;">
+          <p style="font-weight: bold; color: #2563eb; margin-bottom: 4px;">Q${i+1}: ${v.question}</p>
+          <p style="font-style: italic; margin-bottom: 8px; color: #0f172a;">"${v.answer}"</p>
+          <p style="font-weight: bold; color: ${v.score >= 80 ? '#059669' : v.score >= 50 ? '#d97706' : '#dc2626'}; border-top: 1px solid #e2e8f0; padding-top: 8px; margin-top: 8px;">AI Score: ${v.score}/100</p>
+          <p style="color: #475569; margin-top: 4px;">Feedback: ${v.feedback}</p>
         </div>
       `).join('')}
     </div>
@@ -351,30 +351,30 @@ const ResultPage = () => {
   };
 
   const getScoreColor = (score) => {
-    if (score >= 80) return 'text-green-400';
-    if (score >= 60) return 'text-yellow-400';
-    if (score >= 40) return 'text-orange-400';
-    return 'text-red-400';
+    if (score >= 80) return 'text-emerald-600';
+    if (score >= 60) return 'text-amber-600';
+    if (score >= 40) return 'text-orange-600';
+    return 'text-red-600';
   };
 
   const getScoreBorderColor = (score) => {
-    if (score >= 80) return 'border-green-400';
-    if (score >= 60) return 'border-yellow-400';
-    if (score >= 40) return 'border-orange-400';
-    return 'border-red-400';
+    if (score >= 80) return 'border-emerald-500';
+    if (score >= 60) return 'border-amber-500';
+    if (score >= 40) return 'border-orange-500';
+    return 'border-red-500';
   };
 
   const getLevelBadge = (level) => {
-    if (level === 'Advance') return 'bg-green-500';
-    if (level === 'Intermediate') return 'bg-blue-500';
-    return 'bg-yellow-500';
+    if (level === 'Advance') return 'bg-emerald-600';
+    if (level === 'Intermediate') return 'bg-blue-600';
+    return 'bg-amber-500';
   };
 
   if (loading) {
     return (
-      <div className="w-full min-h-screen bg-[#0b1220] flex items-center justify-center text-white">
+      <div className="w-full min-h-screen bg-slate-50 flex items-center justify-center text-slate-900">
         <div className="text-center">
-          <div className="animate-spin w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <div className="animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p>Generating your results...</p>
         </div>
       </div>
@@ -382,15 +382,15 @@ const ResultPage = () => {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col pt-2 text-white">
+    <div className="w-full max-w-5xl mx-auto flex flex-col pt-2 text-slate-900">
 
       {/* HEADER */}
-      <div className="flex justify-between items-center bg-[#1e293b] border border-white/10 rounded px-4 py-2 shadow-sm mb-5">
-        <h2 className="font-semibold">Interview Result</h2>
+      <div className="flex justify-between items-center bg-white border border-slate-200 rounded px-4 py-2 shadow-sm mb-5">
+        <h2 className="font-semibold text-slate-900">Interview Result</h2>
 
         <button
           onClick={handleDownload}
-          className="bg-blue-500 hover:bg-blue-600 px-4 py-1 rounded shadow transition flex items-center gap-2"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-1.5 rounded shadow-sm transition flex items-center gap-2 text-sm"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -404,14 +404,14 @@ const ResultPage = () => {
       <div className="flex-1 space-y-5 pb-24">
 
         {/* OVERALL SCORE */}
-        <div className="bg-[#1e293b] border border-white/10 rounded-xl p-8 flex flex-col items-center">
-          <p className="text-gray-400 text-sm mb-4">Overall Score</p>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-8 flex flex-col items-center">
+          <p className="text-slate-500 text-sm mb-4">Overall Score</p>
 
-          <div className={'w-40 h-40 rounded-full border-4 ' + getScoreBorderColor(result?.overallScore || 0) + ' flex flex-col items-center justify-center mb-4'}>
+          <div className={'w-40 h-40 rounded-full border-4 ' + getScoreBorderColor(result?.overallScore || 0) + ' flex flex-col items-center justify-center mb-4 bg-slate-50'}>
             <span className={'text-5xl font-bold ' + getScoreColor(result?.overallScore || 0)}>
               {(result?.mode === 'Assessment' && result?.assessmentTotal > 0) ? result.assessmentScore : (result?.overallScore || 0)}
             </span>
-            <span className="text-gray-400 text-sm">/ {(result?.mode === 'Assessment' && result?.assessmentTotal > 0) ? result.assessmentTotal : 100}</span>
+            <span className="text-slate-500 text-sm">/ {(result?.mode === 'Assessment' && result?.assessmentTotal > 0) ? result.assessmentTotal : 100}</span>
           </div>
 
           {result?.level && (
@@ -420,7 +420,7 @@ const ResultPage = () => {
             </span>
           )}
 
-          <p className="text-gray-400 text-sm mt-3">
+          <p className="text-slate-500 text-sm mt-3">
             {result?.completedAt ? new Date(result.completedAt).toLocaleDateString('en-IN', {
               day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
             }) : ''}
@@ -428,24 +428,24 @@ const ResultPage = () => {
         </div>
 
         {/* INTERVIEW DETAILS */}
-        <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-          <h3 className="text-white font-semibold mb-4">Interview Details</h3>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+          <h3 className="text-slate-900 font-semibold mb-4">Interview Details</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <p className="text-gray-400 text-xs uppercase">Role</p>
-              <p className="text-white text-sm mt-1">{result?.role || 'General'}</p>
+              <p className="text-slate-500 text-xs uppercase">Role</p>
+              <p className="text-slate-900 text-sm mt-1 font-medium">{result?.role || 'General'}</p>
             </div>
             <div>
-              <p className="text-gray-400 text-xs uppercase">Difficulty</p>
-              <p className="text-white text-sm mt-1">{result?.difficulty || 'Intermediate'}</p>
+              <p className="text-slate-500 text-xs uppercase">Difficulty</p>
+              <p className="text-slate-900 text-sm mt-1 font-medium">{result?.difficulty || 'Intermediate'}</p>
             </div>
             <div>
-              <p className="text-gray-400 text-xs uppercase">Mode</p>
-              <p className="text-white text-sm mt-1">{result?.mode || 'All'}</p>
+              <p className="text-slate-500 text-xs uppercase">Mode</p>
+              <p className="text-slate-900 text-sm mt-1 font-medium">{result?.mode || 'All'}</p>
             </div>
             <div>
-              <p className="text-gray-400 text-xs uppercase">Status</p>
-              <p className="text-green-400 text-sm mt-1">Completed</p>
+              <p className="text-slate-500 text-xs uppercase">Status</p>
+              <p className="text-emerald-600 text-sm mt-1 font-medium">Completed</p>
             </div>
           </div>
         </div>
@@ -453,15 +453,15 @@ const ResultPage = () => {
         {/* ROUND SCORES */}
         <div className={`grid gap-4 ${result?.mode === 'All' ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1 max-w-md mx-auto w-full'}`}>
           {(result?.mode === 'Assessment' || result?.mode === 'All') && (
-            <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6 text-center">
-              <p className="text-gray-400 text-xs uppercase mb-2">Assessment Round</p>
+            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 text-center">
+              <p className="text-slate-500 text-xs uppercase mb-2">Assessment Round</p>
               <p className={'text-3xl font-bold ' + getScoreColor(result?.overallScore || 0)}>
                 {result?.assessmentScore ?? 0}
               </p>
-              <p className="text-gray-500 text-sm">/ {result?.assessmentTotal || 15}</p>
-              <div className="mt-3 h-2 bg-gray-700 rounded">
+              <p className="text-slate-500 text-sm">/ {result?.assessmentTotal || 15}</p>
+              <div className="mt-3 h-2 bg-slate-200 rounded">
                 <div
-                  className="h-2 bg-blue-500 rounded transition-all"
+                  className="h-2 bg-blue-600 rounded transition-all"
                   style={{ width: result?.assessmentTotal ? ((result.assessmentScore / result.assessmentTotal) * 100 + '%') : '0%' }}
                 />
               </div>
@@ -469,13 +469,13 @@ const ResultPage = () => {
           )}
 
           {(result?.mode === 'Technical Round' || result?.mode === 'All') && (
-            <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6 text-center">
-              <p className="text-gray-400 text-xs uppercase mb-2">Coding Round</p>
+            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 text-center">
+              <p className="text-slate-500 text-xs uppercase mb-2">Coding Round</p>
               <p className={'text-3xl font-bold ' + getScoreColor(result?.codingScore || 0)}>
                 {result?.codingScore ?? 0}
               </p>
-              <p className="text-gray-500 text-sm">/ 100</p>
-              <div className="mt-3 h-2 bg-gray-700 rounded">
+              <p className="text-slate-500 text-sm">/ 100</p>
+              <div className="mt-3 h-2 bg-slate-200 rounded">
                 <div
                   className="h-2 bg-orange-500 rounded transition-all"
                   style={{ width: (result?.codingScore || 0) + '%' }}
@@ -485,15 +485,15 @@ const ResultPage = () => {
           )}
 
           {(result?.mode === 'Interview' || result?.mode === 'All') && (
-            <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6 text-center">
-              <p className="text-gray-400 text-xs uppercase mb-2">Interview Round</p>
+            <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6 text-center">
+              <p className="text-slate-500 text-xs uppercase mb-2">Interview Round</p>
               <p className={'text-3xl font-bold ' + getScoreColor(result?.interviewScore || 0)}>
                 {result?.interviewScore ?? 0}
               </p>
-              <p className="text-gray-500 text-sm">/ 100</p>
-              <div className="mt-3 h-2 bg-gray-700 rounded">
+              <p className="text-slate-500 text-sm">/ 100</p>
+              <div className="mt-3 h-2 bg-slate-200 rounded">
                 <div
-                  className="h-2 bg-green-500 rounded transition-all"
+                  className="h-2 bg-emerald-500 rounded transition-all"
                   style={{ width: (result?.interviewScore || 0) + '%' }}
                 />
               </div>
@@ -502,18 +502,18 @@ const ResultPage = () => {
         </div>
 
         {/* SKILL BREAKDOWN */}
-        <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-          <h3 className="text-white font-semibold mb-5">Skill Analysis</h3>
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+          <h3 className="text-slate-900 font-semibold mb-5">Skill Analysis</h3>
 
           <div className="space-y-5">
             <div>
               <div className="flex justify-between mb-2">
-                <span className="text-gray-300 text-sm">Communication Skills</span>
+                <span className="text-slate-700 text-sm">Communication Skills</span>
                 <span className={'text-sm font-semibold ' + getScoreColor(result?.communicationScore || 0)}>
                   {result?.communicationScore || 0}%
                 </span>
               </div>
-              <div className="h-3 bg-gray-700 rounded-full">
+              <div className="h-3 bg-slate-200 rounded-full">
                 <div
                   className="h-3 bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full transition-all duration-700"
                   style={{ width: (result?.communicationScore || 0) + '%' }}
@@ -523,12 +523,12 @@ const ResultPage = () => {
 
             <div>
               <div className="flex justify-between mb-2">
-                <span className="text-gray-300 text-sm">Confidence & Body Language</span>
+                <span className="text-slate-700 text-sm">Confidence & Body Language</span>
                 <span className={'text-sm font-semibold ' + getScoreColor(result?.confidenceScore || 0)}>
                   {result?.confidenceScore || 0}%
                 </span>
               </div>
-              <div className="h-3 bg-gray-700 rounded-full">
+              <div className="h-3 bg-slate-200 rounded-full">
                 <div
                   className="h-3 bg-gradient-to-r from-purple-500 to-pink-400 rounded-full transition-all duration-700"
                   style={{ width: (result?.confidenceScore || 0) + '%' }}
@@ -538,12 +538,12 @@ const ResultPage = () => {
 
             <div>
               <div className="flex justify-between mb-2">
-                <span className="text-gray-300 text-sm">Problem-Solving Approach</span>
+                <span className="text-slate-700 text-sm">Problem-Solving Approach</span>
                 <span className={'text-sm font-semibold ' + getScoreColor(result?.problemSolvingScore || 0)}>
                   {result?.problemSolvingScore || 0}%
                 </span>
               </div>
-              <div className="h-3 bg-gray-700 rounded-full">
+              <div className="h-3 bg-slate-200 rounded-full">
                 <div
                   className="h-3 bg-gradient-to-r from-green-500 to-emerald-400 rounded-full transition-all duration-700"
                   style={{ width: (result?.problemSolvingScore || 0) + '%' }}
@@ -553,12 +553,12 @@ const ResultPage = () => {
 
             <div>
               <div className="flex justify-between mb-2">
-                <span className="text-gray-300 text-sm">Technical Knowledge</span>
+                <span className="text-slate-700 text-sm">Technical Knowledge</span>
                 <span className={'text-sm font-semibold ' + getScoreColor(result?.technicalScore || 0)}>
                   {result?.technicalScore || 0}%
                 </span>
               </div>
-              <div className="h-3 bg-gray-700 rounded-full">
+              <div className="h-3 bg-slate-200 rounded-full">
                 <div
                   className="h-3 bg-gradient-to-r from-yellow-500 to-orange-400 rounded-full transition-all duration-700"
                   style={{ width: (result?.technicalScore || 0) + '%' }}
@@ -569,28 +569,28 @@ const ResultPage = () => {
         </div>
 
         {/* AI FEEDBACK */}
-        <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-          <h3 className="text-white font-semibold mb-3">AI Feedback</h3>
-          <div className="bg-[#0f172a] border border-gray-700 rounded-lg p-4">
-            <p className="text-gray-300 text-sm leading-relaxed">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+          <h3 className="text-slate-900 font-semibold mb-3">AI Feedback</h3>
+          <div className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+            <p className="text-slate-700 text-sm leading-relaxed">
               {result?.feedback || 'No feedback available.'}
             </p>
           </div>
         </div>
 
         {/* RECOMMENDATIONS */}
-        <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-          <h3 className="text-white font-semibold mb-4">Mode-Specific AI Recommendations</h3>
-          <div className="space-y-6 text-sm text-gray-300">
+        <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+          <h3 className="text-slate-900 font-semibold mb-4">Mode-Specific AI Recommendations</h3>
+          <div className="space-y-6 text-sm text-slate-700">
             {result?.recommendations && typeof result.recommendations === 'object' && !Array.isArray(result.recommendations) && Object.keys(result.recommendations).length > 0 ? (
               Object.keys(result.recommendations).map((recMode) => (
                 <div key={recMode}>
-                  <h4 className="text-blue-400 font-semibold mb-3 bg-blue-500/10 px-3 py-1 rounded inline-block">{recMode} Round</h4>
+                  <h4 className="text-blue-700 font-semibold mb-3 bg-blue-50 border border-blue-100 px-3 py-1 rounded inline-block">{recMode} Round</h4>
                   <ul className="space-y-3">
                     {Array.isArray(result.recommendations[recMode]) ? result.recommendations[recMode].map((rec, index) => (
-                      <li key={index} className="flex flex-col gap-1 bg-[#0f172a] p-4 rounded-lg border border-gray-700">
-                        <span className="font-semibold text-white">Q: {rec.question}</span>
-                        <span className="text-gray-400 mt-1">Hint: {rec.advice}</span>
+                      <li key={index} className="flex flex-col gap-1 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <span className="font-semibold text-slate-900">Q: {rec.question}</span>
+                        <span className="text-slate-600 mt-1">Hint: {rec.advice}</span>
                       </li>
                     )) : null}
                   </ul>
@@ -599,45 +599,45 @@ const ResultPage = () => {
             ) : Array.isArray(result?.recommendations) && result.recommendations.length > 0 ? (
               result.recommendations.map((rec, index) => (
                 <div key={index} className="flex items-start gap-2">
-                  <span className="text-blue-400 mt-0.5">&#8226;</span>
+                  <span className="text-blue-600 mt-0.5">&#8226;</span>
                   {rec}
                 </div>
               ))
             ) : (
-              <div className="text-gray-500">No AI recommendations available yet.</div>
+              <div className="text-slate-500">No AI recommendations available yet.</div>
             )}
           </div>
         </div>
 
         {/* TOPIC ANALYSIS */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-            <h3 className="text-green-400 font-semibold mb-3">Strong Topics</h3>
-            <ul className="space-y-2 text-sm text-gray-300">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+            <h3 className="text-emerald-600 font-semibold mb-3">Strong Topics</h3>
+            <ul className="space-y-2 text-sm text-slate-700">
               {result?.strongTopics && result.strongTopics.length > 0 ? (
                  result.strongTopics.map((topic, index) => (
                    <li key={index} className="flex items-start gap-2">
-                     <span className="text-green-400 mt-0.5">✓</span>
+                     <span className="text-emerald-600 mt-0.5">✓</span>
                      {topic}
                    </li>
                  ))
               ) : (
-                <li className="text-gray-500">Not enough data to determine strong topics.</li>
+                <li className="text-slate-500">Not enough data to determine strong topics.</li>
               )}
             </ul>
           </div>
-          <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-            <h3 className="text-red-400 font-semibold mb-3">Topics to Improve</h3>
-            <ul className="space-y-2 text-sm text-gray-300">
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+            <h3 className="text-red-600 font-semibold mb-3">Topics to Improve</h3>
+            <ul className="space-y-2 text-sm text-slate-700">
               {result?.weakTopics && result.weakTopics.length > 0 ? (
                  result.weakTopics.map((topic, index) => (
                    <li key={index} className="flex items-start gap-2">
-                     <span className="text-red-400 mt-0.5">!</span>
+                     <span className="text-red-600 mt-0.5">!</span>
                      {topic}
                    </li>
                  ))
               ) : (
-                <li className="text-gray-500">Not enough data to determine areas for improvement.</li>
+                <li className="text-slate-500">Not enough data to determine areas for improvement.</li>
               )}
             </ul>
           </div>
@@ -648,14 +648,14 @@ const ResultPage = () => {
       {/* DETAILED QUESTION LOGS */}
       <div className="space-y-6 mb-6">
         {result?.assessmentDetails && result.assessmentDetails.length > 0 && (
-          <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-            <h3 className="text-white font-semibold mb-4 text-lg border-b border-white/10 pb-2">Assessment Round Logs</h3>
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+            <h3 className="text-slate-900 font-semibold mb-4 text-lg border-b border-slate-200 pb-2">Assessment Round Logs</h3>
             <div className="space-y-4">
               {result.assessmentDetails.map((a, i) => (
-                <div key={i} className="bg-[#0f172a] border border-gray-700 p-4 rounded-lg text-sm">
-                  <p className="font-semibold text-white mb-2">Q{i + 1}: {a.question}</p>
-                  <p className="text-gray-400">Your Answer: <span className={a.isCorrect ? "text-green-400" : "text-red-400"}>{a.userAnswer || "Not Attempted"}</span></p>
-                  {!a.isCorrect && <p className="text-green-400 mt-1">Correct Answer: {a.expectedAnswer}</p>}
+                <div key={i} className="bg-slate-50 border border-slate-200 p-4 rounded-lg text-sm">
+                  <p className="font-semibold text-slate-900 mb-2">Q{i + 1}: {a.question}</p>
+                  <p className="text-slate-600">Your Answer: <span className={a.isCorrect ? "text-emerald-600 font-medium" : "text-red-600 font-medium"}>{a.userAnswer || "Not Attempted"}</span></p>
+                  {!a.isCorrect && <p className="text-emerald-600 mt-1 font-medium">Correct Answer: {a.expectedAnswer}</p>}
                 </div>
               ))}
             </div>
@@ -663,17 +663,17 @@ const ResultPage = () => {
         )}
 
         {result?.codingDetails && result.codingDetails.length > 0 && (
-          <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-            <h3 className="text-white font-semibold mb-4 text-lg border-b border-white/10 pb-2">Coding Round Logs</h3>
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+            <h3 className="text-slate-900 font-semibold mb-4 text-lg border-b border-slate-200 pb-2">Coding Round Logs</h3>
             <div className="space-y-4">
               {result.codingDetails.map((c, i) => (
-                <div key={i} className="bg-[#0f172a] border border-gray-700 p-4 rounded-lg text-sm">
-                  <p className="font-semibold text-white mb-1">Problem: {c.problemTitle}</p>
-                  <p className="text-blue-400 mb-2">Language: {c.language}</p>
-                  <div className="bg-black/50 p-3 rounded font-mono text-gray-300 text-xs mb-2 overflow-x-auto whitespace-pre-wrap">
+                <div key={i} className="bg-slate-50 border border-slate-200 p-4 rounded-lg text-sm">
+                  <p className="font-semibold text-slate-900 mb-1">Problem: {c.problemTitle}</p>
+                  <p className="text-blue-600 mb-2 font-medium">Language: {c.language}</p>
+                  <div className="bg-white border border-slate-200 p-3 rounded font-mono text-slate-800 text-xs mb-2 overflow-x-auto whitespace-pre-wrap">
                     {c.codeSubmitted}
                   </div>
-                  <p className="text-gray-400">Execution Output: <span className="text-white">{c.feedback}</span></p>
+                  <p className="text-slate-600">Execution Output: <span className="text-slate-900 font-medium">{c.feedback}</span></p>
                 </div>
               ))}
             </div>
@@ -681,17 +681,17 @@ const ResultPage = () => {
         )}
 
         {result?.interviewDetails && result.interviewDetails.length > 0 && (
-          <div className="bg-[#1e293b] border border-white/10 rounded-xl p-6">
-            <h3 className="text-white font-semibold mb-4 text-lg border-b border-white/10 pb-2">Interview Round Logs</h3>
+          <div className="bg-white border border-slate-200 shadow-sm rounded-xl p-6">
+            <h3 className="text-slate-900 font-semibold mb-4 text-lg border-b border-slate-200 pb-2">Interview Round Logs</h3>
             <div className="space-y-4">
               {result.interviewDetails.map((v, i) => (
-                <div key={i} className="bg-[#0f172a] border border-gray-700 p-4 rounded-lg text-sm">
-                  <p className="font-semibold text-blue-400 mb-2">Q{i + 1}: {v.question}</p>
-                  <p className="text-white italic mb-2">" {v.answer} "</p>
-                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-700">
-                    <span className={"font-bold " + (v.score >= 80 ? 'text-green-400' : v.score >= 50 ? 'text-yellow-400' : 'text-red-400')}>AI Score: {v.score}/100</span>
+                <div key={i} className="bg-slate-50 border border-slate-200 p-4 rounded-lg text-sm">
+                  <p className="font-semibold text-blue-600 mb-2">Q{i + 1}: {v.question}</p>
+                  <p className="text-slate-800 italic mb-2">" {v.answer} "</p>
+                  <div className="flex items-center gap-2 mt-3 pt-3 border-t border-slate-200">
+                    <span className={"font-bold " + (v.score >= 80 ? 'text-emerald-600' : v.score >= 50 ? 'text-amber-600' : 'text-red-600')}>AI Score: {v.score}/100</span>
                   </div>
-                  <p className="text-gray-400 mt-1">Feedback: {v.feedback}</p>
+                  <p className="text-slate-600 mt-1">Feedback: {v.feedback}</p>
                 </div>
               ))}
             </div>
@@ -703,14 +703,14 @@ const ResultPage = () => {
       <div className="flex justify-between items-center mt-4 pb-2">
         <button
           onClick={() => navigate('/analytics')}
-          className="bg-gray-700 hover:bg-gray-600 px-5 py-2 rounded-lg text-sm transition"
+          className="bg-slate-200 hover:bg-slate-300 text-slate-800 px-5 py-2 rounded-lg text-sm font-medium transition"
         >
           View Analytics
         </button>
 
         <button
           onClick={handleRetake}
-          className="bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-semibold shadow transition"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold shadow-sm transition"
         >
           {getLabel()}
         </button>

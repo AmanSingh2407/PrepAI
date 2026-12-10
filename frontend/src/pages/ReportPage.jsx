@@ -42,22 +42,22 @@ const ReportPage = () => {
   };
 
   return (
-    <div className="w-full h-full flex flex-col text-white">
+    <div className="max-w-4xl mx-auto w-full flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-sm text-slate-900 p-6 space-y-6">
 
       {/* 🔙 HEADER */}
-      <div className="flex items-center px-6 py-3 border-b border-white/10 relative">
+      <div className="flex items-center pb-4 border-b border-slate-200 relative">
         <button
           onClick={() => navigate("/mock/performance")}
-          className="absolute -left-2 -top-0.5 cursor-pointer"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
         >
           <ArrowLeft size={20} />
         </button>
 
-        <div className="flex-1 text-center">
-          <h1 className="text-sm font-semibold">
+        <div className="flex-1 text-center pr-8">
+          <h1 className="font-display text-base font-bold text-slate-900">
             Report Analysis With AI
           </h1>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-500 mt-0.5">
             Upload your interview report and get AI-based insights
           </p>
         </div>
@@ -67,12 +67,12 @@ const ReportPage = () => {
       <div className="flex-1 flex items-center justify-center gap-20 px-6">
 
         {/* 📤 UPLOAD CARD */}
-        <div className="bg-[#1e293b] w-[320px] h-[270px] rounded-md border border-white/10 shadow flex flex-col items-center justify-center text-center p-6">
+        <div className="bg-slate-50 w-[320px] h-[270px] rounded-md border border-dashed border-slate-300 shadow-sm flex flex-col items-center justify-center text-center p-6">
 
           {/* ICON */}
-          <div className="w-14 h-14 bg-blue-500/20 rounded-full flex items-center justify-center mb-4">
+          <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-4">
             <svg
-              className="w-7 h-7 text-blue-400"
+              className="w-7 h-7 text-blue-600"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -82,11 +82,11 @@ const ReportPage = () => {
             </svg>
           </div>
 
-          <p className="text-xs text-gray-300">
+          <p className="text-xs text-slate-700">
             Drag & drop or click to upload
           </p>
 
-          <p className="text-[11px] text-gray-500 mb-4">
+          <p className="text-[11px] text-slate-500 mb-4">
             PDF / DOCX / DOC
           </p>
 
@@ -101,14 +101,14 @@ const ReportPage = () => {
 
           <label
             htmlFor="reportUpload"
-            className="bg-blue-500 hover:bg-blue-600 px-5 py-2 rounded text-xs shadow cursor-pointer"
+            className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded text-xs shadow cursor-pointer"
           >
             Upload Report
           </label>
 
           {/* FILE NAME */}
           {file && (
-            <p className="text-[11px] text-green-400 mt-2 truncate w-full">
+            <p className="text-[11px] text-emerald-600 mt-2 truncate w-full">
               {file.name}
             </p>
           )}
@@ -120,15 +120,15 @@ const ReportPage = () => {
             Upload Your Report
           </h2>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-600">
             Drag & drop or click to upload
           </p>
 
-          <p className="text-xs text-gray-300 mt-1">
+          <p className="text-xs text-slate-700 mt-1">
             Max. Size: 2MB
           </p>
 
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Supported Formats: PDF, DOCX, DOC
           </p>
         </div>
@@ -138,7 +138,7 @@ const ReportPage = () => {
       <div className="flex justify-end px-6 pb-4">
         <button
           onClick={handleNext}
-          className="bg-blue-500 hover:bg-blue-600 transition px-6 py-2 rounded text-sm shadow"
+          className="bg-blue-600 hover:bg-blue-700 text-white transition px-6 py-2 rounded text-sm shadow"
         >
           Next →
         </button>

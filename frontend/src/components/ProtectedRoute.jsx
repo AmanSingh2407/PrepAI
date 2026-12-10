@@ -6,8 +6,17 @@ const ProtectedRoute = ({ children }) => {
   const auth = isLoggedIn();
 
   if (!auth) {
-    // Redirect to login modal using background state pattern
-    return <Navigate to="/login" state={{ background: location, from: location.pathname }} replace />;
+    // Redirect to login modal using Home as safe background so close/X always works
+    return (
+      <Navigate
+        to="/login"
+        state={{
+          background: { pathname: "/", search: "", hash: "", state: null, key: "default" },
+          from: location.pathname,
+        }}
+        replace
+      />
+    );
   }
 
   return children ? children : <Outlet />;

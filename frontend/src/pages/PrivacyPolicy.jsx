@@ -4,7 +4,7 @@ import Footer from "../components/Footer";
 
 const PrivacyPolicy = () => {
   return (
-    <div className="h-screen flex bg-[#0b1220] overflow-hidden">
+    <div className="h-screen flex bg-slate-50 overflow-hidden">
       
       {/* Sidebar */}
       <Sidebar />
@@ -18,19 +18,19 @@ const PrivacyPolicy = () => {
         </div>
 
         {/* Body */}
-        <div className="flex-1 p-4 bg-[#111827] flex flex-col overflow-hidden">
+        <div className="flex-1 p-4 bg-slate-50 flex flex-col overflow-hidden">
 
 
 
-          {/* Main Content Area (Dark Gradient) */}
-          <div className="flex-1 rounded-md shadow bg-gradient-to-b from-[#0f172a] to-[#020617] border border-white/10 p-8 overflow-y-auto w-full text-gray-300">
-            <h1 className="text-3xl font-bold text-white mb-6">Privacy Policy</h1>
+          {/* Main Content Area */}
+          <div className="flex-1 rounded-md shadow-sm bg-white border border-slate-200 p-8 overflow-y-auto w-full text-slate-700">
+            <h1 className="text-3xl font-bold text-slate-900 mb-6">Privacy Policy</h1>
             
             <p className="mb-4">
               At PrepAI, we take your privacy seriously. This privacy policy describes how we collect, use, and protect your personal information when you use our AI-driven interview evaluation platform.
             </p>
 
-            <h2 className="text-xl font-semibold text-white mt-8 mb-4">1. Information We Collect</h2>
+            <h2 className="text-xl font-semibold text-slate-900 mt-8 mb-4">1. Information We Collect</h2>
             <p className="mb-4">
               We may collect the following types of information:
             </p>
@@ -41,7 +41,7 @@ const PrivacyPolicy = () => {
               <li><strong>Device Information:</strong> Browser type, IP address, operating system, and hardware details (such as camera/microphone usage metrics).</li>
             </ul>
 
-            <h2 className="text-xl font-semibold text-white mt-8 mb-4">2. How We Use Your Information</h2>
+            <h2 className="text-xl font-semibold text-slate-900 mt-8 mb-4">2. How We Use Your Information</h2>
             <p className="mb-4">
               We use the collected information for various purposes, including:
             </p>
@@ -52,12 +52,12 @@ const PrivacyPolicy = () => {
               <li>Monitoring and analyzing usage and trends to improve the platform's features.</li>
             </ul>
 
-            <h2 className="text-xl font-semibold text-white mt-8 mb-4">3. Data Security and Storage</h2>
+            <h2 className="text-xl font-semibold text-slate-900 mt-8 mb-4">3. Data Security and Storage</h2>
             <p className="mb-4">
               We implement strict security measures to protect your personal information from unauthorized access, alteration, disclosure, or destruction. Interview recordings (audio/video) are securely encrypted and are only used for generating your personal performance reports unless explicitly stated otherwise.
             </p>
 
-            <h2 className="text-xl font-semibold text-white mt-8 mb-4">4. Sharing Your Data</h2>
+            <h2 className="text-xl font-semibold text-slate-900 mt-8 mb-4">4. Sharing Your Data</h2>
             <p className="mb-4">
               PrepAI does not sell your personal data. We may share your information only in the following scenarios:
             </p>
@@ -66,12 +66,12 @@ const PrivacyPolicy = () => {
               <li>To comply with legal obligations protecting our rights or in response to lawful requests by public authorities.</li>
             </ul>
 
-            <h2 className="text-xl font-semibold text-white mt-8 mb-4">5. Your Privacy Rights</h2>
+            <h2 className="text-xl font-semibold text-slate-900 mt-8 mb-4">5. Your Privacy Rights</h2>
             <p className="mb-4">
               You have the right to access, update, or delete your personal information at any time. You can manage most of this directly from your account settings or by contacting our support team.
             </p>
 
-            <div className="mt-12 pt-6 border-t border-white/10 text-sm text-gray-500 flex justify-between">
+            <div className="mt-12 pt-6 border-t border-slate-200 text-sm text-slate-500 flex justify-between">
               <span>Last updated: April 2, 2026</span>
               <span>privacy@prepai.com</span>
             </div>

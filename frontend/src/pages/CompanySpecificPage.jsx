@@ -20,18 +20,13 @@ const CompanyBasedPage = () => {
   const BoxOption = ({ label, value, selected, onClick }) => (
     <div
       onClick={() => onClick(value)}
-      className={`flex items-center gap-2 px-4 py-2 rounded-md border text-sm cursor-pointer transition
+      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm cursor-pointer transition justify-center
       ${
         selected === value
-          ? "bg-blue-500/20 border-blue-500"
-          : "bg-[#1e293b] border-white/10 hover:bg-white/10"
+          ? "bg-gradient-to-r from-sky-600 to-blue-600 border-sky-500 text-white font-semibold shadow-sm"
+          : "bg-white/75 border-white text-slate-600 hover:bg-white hover:border-sky-200 hover:text-slate-900"
       }`}
     >
-      <div className="w-4 h-4 rounded-full border flex items-center justify-center">
-        {selected === value && (
-          <div className="w-2 h-2 bg-blue-500 rounded-full" />
-        )}
-      </div>
       {label}
     </div>
   );
@@ -72,23 +67,23 @@ const CompanyBasedPage = () => {
   };
 
   return (
-    <div className="w-full h-full bg-[#0f172a] text-white px-6 py-4 flex flex-col overflow-y-auto">
+    <div className="max-w-4xl mx-auto w-full bg-white/70 backdrop-blur-2xl rounded-3xl border border-white/85 shadow-[0_12px_38px_rgba(14,74,122,0.08)] text-slate-900 px-6 py-5 flex flex-col">
 
       {/* 🔙 HEADER */}
-      <div className="flex items-center px-6 py-3 border-b border-white/10 relative">
+      <div className="flex items-center px-2 pb-4 border-b border-slate-200 relative">
 
         <button
           onClick={() => navigate("/mock/performance")}
-          className="absolute left-0 top-1 z-50 -translate-x-1 cursor-pointer"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer"
         >
           <ArrowLeft size={20} />
         </button>
 
-        <div className="flex-1 text-center">
-          <h1 className="text-sm font-semibold">
+        <div className="flex-1 text-center pr-8">
+          <h1 className="font-display text-base font-bold text-slate-900">
             Company-Based Preparation Mode
           </h1>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-slate-500 mt-0.5">
             Customize your interview based on company and role
           </p>
         </div>
@@ -100,48 +95,48 @@ const CompanyBasedPage = () => {
 
         {/* COMPANY */}
         <div>
-          <p className="text-sm mb-2">Company Selection</p>
+          <p className="text-sm font-medium text-slate-700 mb-2">Company Selection</p>
 
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 text-gray-400" size={16} />
+            <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
             <input
               value={company}
               onChange={(e) => setCompany(e.target.value)}
               placeholder="Enter company"
-              className="w-full pl-9 pr-9 py-2 rounded-md bg-[#1e293b] border border-white/10 text-sm focus:outline-none"
+              className="w-full pl-9 pr-9 py-2 rounded-md bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500"
             />
             <X
               size={16}
-              className="absolute right-3 top-2.5 text-gray-400 cursor-pointer"
+              className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 cursor-pointer"
               onClick={() => setCompany("")}
             />
           </div>
 
-          <div className="mt-2 bg-[#1e293b] border border-white/10 rounded-md px-3 py-2 text-sm">
+          <div className="mt-2 bg-slate-50 border border-slate-200 text-slate-600 rounded-md px-3 py-2 text-sm">
             {company || "No company selected"}
           </div>
         </div>
 
         {/* ROLE */}
         <div>
-          <p className="text-sm mb-2">Role Selection</p>
+          <p className="text-sm font-medium text-slate-700 mb-2">Role Selection</p>
 
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 text-gray-400" size={16} />
+            <Search className="absolute left-3 top-2.5 text-slate-400" size={16} />
             <input
               value={role}
               onChange={(e) => setRole(e.target.value)}
               placeholder="Enter role"
-              className="w-full pl-9 pr-9 py-2 rounded-md bg-[#1e293b] border border-white/10 text-sm focus:outline-none"
+              className="w-full pl-9 pr-9 py-2 rounded-md bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 text-sm focus:outline-none focus:border-blue-500"
             />
             <X
               size={16}
-              className="absolute right-3 top-2.5 text-gray-400 cursor-pointer"
+              className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700 cursor-pointer"
               onClick={() => setRole("")}
             />
           </div>
 
-          <div className="mt-2 bg-[#1e293b] border border-white/10 rounded-md px-3 py-2 text-sm">
+          <div className="mt-2 bg-slate-50 border border-slate-200 text-slate-600 rounded-md px-3 py-2 text-sm">
             {role || "No role selected"}
           </div>
         </div>
@@ -195,7 +190,7 @@ const CompanyBasedPage = () => {
                       min="1"
                       value={customCoding}
                       onChange={(e) => setCustomCoding(e.target.value)}
-                      className="mt-2 px-3 py-2 text-sm rounded bg-[#0f172a] border border-blue-500"
+                      className="mt-2 px-3 py-2 text-sm rounded bg-white text-slate-900 border border-blue-500"
                     />
                   )}
                 </div>
@@ -232,7 +227,7 @@ const CompanyBasedPage = () => {
                       min="1"
                       value={customDuration}
                       onChange={(e) => setCustomDuration(e.target.value)}
-                      className="mt-2 px-3 py-2 text-sm rounded bg-[#0f172a] border border-blue-500"
+                      className="mt-2 px-3 py-2 text-sm rounded bg-white text-slate-900 border border-blue-500"
                     />
                   )}
                 </div>
@@ -245,7 +240,7 @@ const CompanyBasedPage = () => {
         <div className="flex justify-end pt-1">
           <button
             onClick={handleNext}
-            className="bg-blue-500 hover:bg-blue-600 transition px-6 py-2 rounded text-sm"
+            className="bg-blue-600 hover:bg-blue-700 text-white transition px-6 py-2 rounded text-sm font-medium"
           >
             Next →
           </button>

@@ -1,5 +1,6 @@
 const CodingResult = require("../models/CodingResult");
-const { generateCodingProblem } = require("../utils/aiService");
+const { generateCodingProblem, evaluateCode } = require("../utils/aiService");
+const devFallback = require("../utils/devFallback");
 
 // @desc      Get coding problem (AI-generated)
 // @route     GET /api/v1/coding/problem
@@ -41,7 +42,7 @@ exports.runCode = async (req, res, next) => {
 
     const timestamp = new Date().toISOString();
 
-    await CodingResult.create({
+    const runPayload = {
       user: req.user.id,
       problemTitle: "Coding Problem",
       language,
@@ -50,7 +51,13 @@ exports.runCode = async (req, res, next) => {
       status: "run",
       role: "",
       difficulty: "",
-    });
+    };
+
+    if (devFallback.isDevFallbackActive()) {
+      devFallback.addCoding(runPayload);
+    } else {
+      await CodingResult.create(runPayload);
+    }
 
     res.status(200).json({
       success: true,
@@ -92,7 +99,7 @@ exports.submitCode = async (req, res, next) => {
     const aiFeedback = evaluation ? evaluation.feedback : "Evaluation failed.";
     const status = score >= 70 ? "accepted" : "rejected";
 
-    const result = await CodingResult.create({
+    const submitPayload = {
       user: req.user.id,
       problemTitle: problemTitle || "Coding Problem",
       language,
@@ -102,7 +109,11 @@ exports.submitCode = async (req, res, next) => {
       score,
       role: role || "",
       difficulty: difficulty || "",
-    });
+    };
+
+    const result = devFallback.isDevFallbackActive()
+      ? devFallback.addCoding(submitPayload)
+      : await CodingResult.create(submitPayload);
 
     res.status(200).json({
       success: true,

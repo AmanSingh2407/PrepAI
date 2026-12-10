@@ -125,19 +125,19 @@ const EditProfile = () => {
         </div>
 
         {/* RIGHT SECTION */}
-        <div className="lg:col-span-3 bg-white/5 border border-white/10 rounded-2xl flex">
+        <div className="lg:col-span-3 bg-white border border-slate-200 shadow-sm rounded-2xl flex">
 
           {/* IMAGE SECTION */}
-          <div className="w-[260px] border-r border-white/10 flex flex-col items-center py-10">
+          <div className="w-[260px] border-r border-slate-200 flex flex-col items-center py-10">
 
-            <h2 className="text-white text-lg font-semibold mb-6">
+            <h2 className="text-slate-900 text-lg font-semibold mb-6">
               Edit Profile
             </h2>
 
             <div className="relative">
 
               {/* IMAGE */}
-              <div className="w-32 h-32 rounded-full overflow-hidden bg-gray-600">
+              <div className="w-32 h-32 rounded-full overflow-hidden bg-slate-200">
                 {formData.image && (
                   <img
                     src={typeof formData.image === 'string' ? formData.image : URL.createObjectURL(formData.image)}
@@ -205,8 +205,8 @@ const EditProfile = () => {
                     className={`px-4 py-2 rounded-full border cursor-pointer transition active:scale-95
                       ${
                         formData.gender === g
-                          ? "bg-blue-500 text-white border-blue-500"
-                          : "bg-white/10 text-gray-300 border-white/10 hover:bg-white/20"
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
                       }`}
                   >
                     {g}
@@ -227,8 +227,8 @@ const EditProfile = () => {
                     className={`px-4 py-2 rounded-full border cursor-pointer transition active:scale-95
                       ${
                         formData.userType === u
-                          ? "bg-blue-500 text-white border-blue-500"
-                          : "bg-white/10 text-gray-300 border-white/10 hover:bg-white/20"
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
                       }`}
                   >
                     {u}
@@ -249,8 +249,8 @@ const EditProfile = () => {
                     className={`px-4 py-2 rounded-full border cursor-pointer transition active:scale-95
                       ${
                         formData.domain === d
-                          ? "bg-blue-500 text-white border-blue-500"
-                          : "bg-white/10 text-gray-300 border-white/10 hover:bg-white/20"
+                          ? "bg-blue-600 text-white border-blue-600"
+                          : "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200"
                       }`}
                   >
                     {d}

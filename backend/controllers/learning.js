@@ -1,6 +1,7 @@
 const InterviewResult = require('../models/InterviewResult');
 const AssessmentResult = require('../models/AssessmentResult');
 const CodingResult = require('../models/CodingResult');
+const devFallback = require('../utils/devFallback');
 
 // @desc      Get learning dashboard data (OPTIMIZED for 1000+ users)
 // @route     GET /api/v1/learning
@@ -10,11 +11,17 @@ exports.getLearningData = async (req, res, next) => {
     const userId = req.user.id;
 
     // 🔥 Parallel queries using indexed fields
-    const [interviews, assessments, codingResults] = await Promise.all([
-      InterviewResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
-      AssessmentResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
-      CodingResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
-    ]);
+    const [interviews, assessments, codingResults] = devFallback.isDevFallbackActive()
+      ? [
+          devFallback.getInterviews(userId),
+          devFallback.getAssessments(userId),
+          devFallback.getCodingResults(userId),
+        ]
+      : await Promise.all([
+          InterviewResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
+          AssessmentResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
+          CodingResult.find({ user: userId }).sort({ completedAt: -1 }).limit(50).lean(),
+        ]);
 
     const totalSessions = interviews.length + assessments.length + codingResults.length;
 

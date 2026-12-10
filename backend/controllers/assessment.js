@@ -1,5 +1,6 @@
 const AssessmentResult = require("../models/AssessmentResult");
 const { generateAssessmentQuestions } = require("../utils/aiService");
+const devFallback = require("../utils/devFallback");
 
 // @desc      Get assessment questions (AI-generated)
 // @route     GET /api/v1/assessment/questions
@@ -55,7 +56,7 @@ exports.submitAssessment = async (req, res, next) => {
 
     const score = Math.round((correctAnswers / totalQuestions) * 100);
 
-    const result = await AssessmentResult.create({
+    const payload = {
       user: req.user.id,
       answers,
       score,
@@ -64,7 +65,11 @@ exports.submitAssessment = async (req, res, next) => {
       wrongAnswers: totalQuestions - correctAnswers,
       role: role || "",
       difficulty: difficulty || "",
-    });
+    };
+
+    const result = devFallback.isDevFallbackActive()
+      ? devFallback.addAssessment(payload)
+      : await AssessmentResult.create(payload);
 
     res.status(200).json({
       success: true,

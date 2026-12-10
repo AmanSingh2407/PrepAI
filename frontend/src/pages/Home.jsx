@@ -1,70 +1,142 @@
+import { useState, useEffect, useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import Hero from "../components/Hero";
 import Section from "../components/Section";
 
-const Home = () => {
+const sectionsData = [
+  {
+    title: "Software Engineering",
+    tag: "Software",
+    roles: [
+      { name: "Frontend Developer" },
+      { name: "Backend Developer" },
+      { name: "DevOps Engineer" },
+      { name: "MERN Developer" },
+      { name: "Fullstack Developer" },
+      { name: "Java Developer" },
+    ],
+  },
+  {
+    title: "AI & Data Science",
+    tag: "AI & Data",
+    roles: [
+      { name: "Machine Learning Engineer" },
+      { name: "Data Scientist" },
+      { name: "AI Engineer" },
+      { name: "Data Analyst" },
+      { name: "Data Engineer" },
+      { name: "NLP Engineer" },
+    ],
+  },
+  {
+    title: "Mechanical Engineering",
+    tag: "Mechanical",
+    roles: [
+      { name: "Design Engineer" },
+      { name: "Production Engineer" },
+      { name: "Maintenance Engineer" },
+      { name: "Quality Engineer" },
+      { name: "Automobile Engineer" },
+      { name: "Thermal Engineer" },
+    ],
+  },
+  {
+    title: "Civil Engineering",
+    tag: "Civil",
+    roles: [
+      { name: "Site Engineer" },
+      { name: "Structural Engineer" },
+      { name: "Urban Planner" },
+      { name: "Geotechnical Engineer" },
+      { name: "Construction Manager" },
+      { name: "Transportation Engineer" },
+    ],
+  },
+];
 
-  const sectionsData = [
-    {
-      title: "Software Roles",
-      roles: [
-        { name: "Frontend Developer", img: "https://cdn-icons-png.flaticon.com/512/2721/2721297.png" },
-        { name: "Backend Developer", img: "https://cdn-icons-png.flaticon.com/512/4248/4248443.png" },
-        { name: "DevOps Engineer", img: "https://cdn-icons-png.flaticon.com/512/906/906324.png" },
-        { name: "MERN Developer", img: "https://cdn-icons-png.flaticon.com/512/5968/5968342.png" },
-        { name: "Fullstack Developer", img: "https://cdn-icons-png.flaticon.com/512/1055/1055687.png" },
-        { name: "Java Developer", img: "https://cdn-icons-png.flaticon.com/512/226/226777.png" },
-      ],
-    },
-    {
-      title: "Mechanical Engineering",
-      roles: [
-        { name: "Design Engineer", img: "https://cdn-icons-png.flaticon.com/512/609/609803.png" },
-        { name: "Production Engineer", img: "https://cdn-icons-png.flaticon.com/512/1688/1688400.png" },
-        { name: "Maintenance Engineer", img: "https://cdn-icons-png.flaticon.com/512/1688/1688403.png" },
-        { name: "Quality Engineer", img: "https://cdn-icons-png.flaticon.com/512/1828/1828884.png" },
-        { name: "Automobile Engineer", img: "https://cdn-icons-png.flaticon.com/512/743/743922.png" },
-        { name: "Thermal Engineer", img: "https://cdn-icons-png.flaticon.com/512/3062/3062634.png" },
-      ],
-    },
-    {
-      title: "Civil Engineering",
-      roles: [
-        { name: "Site Engineer", img: "https://cdn-icons-png.flaticon.com/512/2920/2920244.png" },
-        { name: "Structural Engineer", img: "https://cdn-icons-png.flaticon.com/512/3079/3079165.png" },
-        { name: "Urban Planner", img: "https://cdn-icons-png.flaticon.com/512/684/684908.png" },
-        { name: "Geotechnical Engineer", img: "https://cdn-icons-png.flaticon.com/512/4359/4359963.png" },
-        { name: "Construction Manager", img: "https://cdn-icons-png.flaticon.com/512/3062/3062634.png" },
-        { name: "Transportation Engineer", img: "https://cdn-icons-png.flaticon.com/512/854/854878.png" },
-      ],
-    },
-    {
-      title: "AI & Data Science",
-      roles: [
-        { name: "Machine Learning Engineer", img: "https://cdn-icons-png.flaticon.com/512/4712/4712109.png" },
-        { name: "Data Scientist", img: "https://cdn-icons-png.flaticon.com/512/4149/4149645.png" },
-        { name: "AI Engineer", img: "https://cdn-icons-png.flaticon.com/512/4712/4712109.png" },
-        { name: "Data Analyst", img: "https://cdn-icons-png.flaticon.com/512/2920/2920244.png" },
-        { name: "Data Engineer", img: "https://cdn-icons-png.flaticon.com/512/2721/2721297.png" },
-        { name: "NLP Engineer", img: "https://cdn-icons-png.flaticon.com/512/4149/4149645.png" },
-      ],
-    },
-  ];
+const Home = () => {
+  const location = useLocation();
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState(location.state?.search || "");
+
+  useEffect(() => {
+    const handleSearchEvent = (e) => {
+      setSearchQuery(e.detail || "");
+    };
+    window.addEventListener("prepai:search", handleSearchEvent);
+    return () => window.removeEventListener("prepai:search", handleSearchEvent);
+  }, []);
+
+  const categories = ["All", ...sectionsData.map((s) => s.title)];
+
+  const filteredSections = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return sectionsData
+      .filter((sec) => selectedCategory === "All" || sec.title === selectedCategory)
+      .map((sec) => ({
+        ...sec,
+        roles: q
+          ? sec.roles.filter((r) => r.name.toLowerCase().includes(q))
+          : sec.roles,
+      }))
+      .filter((sec) => sec.roles.length > 0 || !q);
+  }, [selectedCategory, searchQuery]);
 
   return (
     <div className="space-y-6">
-
-      {/* 🔥 HERO SECTION */}
       <Hero type="home" />
 
-      {/* 🔥 ROLE SECTIONS */}
-      {sectionsData.map((section, index) => (
-        <Section
-          key={index}
-          title={section.title}
-          roles={section.roles}
-        />
-      ))}
+      {/* FILTER BAR */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition backdrop-blur-md ${
+                selectedCategory === cat
+                  ? "bg-sky-600 text-white border-sky-500 shadow-sm shadow-sky-600/20"
+                  : "bg-white/65 border-white/85 text-slate-700 hover:bg-white"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
+        {searchQuery && (
+          <div className="flex items-center gap-2 text-xs text-slate-700 bg-white/80 backdrop-blur-md border border-white px-3.5 py-1.5 rounded-full shadow-sm">
+            <span>Filtering: "{searchQuery}"</span>
+            <button
+              onClick={() => setSearchQuery("")}
+              className="text-sky-600 font-semibold hover:underline"
+            >
+              Clear
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* ROLE TRACKS */}
+      {filteredSections.length > 0 ? (
+        filteredSections.map((section) => (
+          <Section
+            key={section.title}
+            title={section.title}
+            tag={section.tag}
+            roles={section.roles}
+          />
+        ))
+      ) : (
+        <div className="bg-white/70 backdrop-blur-xl border border-white/85 rounded-2xl p-12 text-center shadow-sm">
+          <p className="font-display text-slate-900 font-bold text-lg">
+            No roles match "{searchQuery}"
+          </p>
+          <p className="text-slate-500 text-sm mt-1">
+            Try Frontend, Backend, ML, or DevOps.
+          </p>
+        </div>
+      )}
     </div>
   );
 };
